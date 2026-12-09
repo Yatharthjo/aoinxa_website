@@ -163,6 +163,77 @@ nav a.on{color:var(--accent);box-shadow:none;padding:0}
  .aside{text-align:left}
  .navr nav{display:none}
 }
+
+/* ---- extra homepage sections ---- */
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:32px;flex-wrap:wrap;margin-bottom:44px}
+.sec-head p{max-width:420px;color:var(--text);margin:0;font-size:16.5px}
+.h2x{font-family:Inter,sans-serif;font-weight:500;font-size:clamp(34px,4vw,54px);line-height:1.05;letter-spacing:-.04em;color:var(--char);margin:12px 0 0}
+.intro{padding:110px 0 90px;border-top:1px solid var(--line)}
+.statement{font-size:clamp(24px,2.6vw,36px);line-height:1.35;letter-spacing:-.02em;color:var(--char);max-width:1050px;margin:20px 0 56px;font-weight:400}
+.statement span{color:var(--accent)}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+.facts div{padding:26px 24px 0 0}
+.facts div+div{padding-left:24px;border-left:1px solid var(--line)}
+.facts strong{display:block;font-size:44px;font-weight:500;letter-spacing:-.04em;color:var(--char)}
+.facts span{font-size:14px;color:var(--muted)}
+.partners2{padding:90px 0;background:var(--soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.partners2.alt{background:#fff}
+.rows{display:grid;gap:16px}
+.partners2 .track{gap:16px;animation-name:mq}
+.partners2 .track.rev{animation-direction:reverse}
+.tile{flex:0 0 auto;width:188px;height:92px;border:1px solid var(--line);border-radius:10px;background:#fff;display:grid;place-items:center;padding:14px 20px;transition:border-color .3s,box-shadow .3s,transform .3s}
+.tile:hover{border-color:#A1A1AA;box-shadow:0 10px 24px -14px rgba(24,24,27,.3);transform:translateY(-2px)}
+.tile img{max-height:58px;max-width:100%;width:auto;height:auto;object-fit:contain;filter:none;opacity:1;mix-blend-mode:normal}
+.process{padding:110px 0}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.step h3,.serve-card h3,.why-item h3{font-family:Inter,sans-serif;font-size:21px;font-weight:600;letter-spacing:-.02em;margin:8px 0 8px;color:var(--char)}
+.step p,.serve-card p{color:var(--text);font-size:15px;margin:0}
+.ph{border-radius:10px;overflow:hidden;aspect-ratio:4/3;margin-bottom:18px;background:#F4F4F5}
+.ph img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.step:hover .ph img,.serve-card:hover .ph img{transform:scale(1.05)}
+.why{position:relative;overflow:hidden;background:#111;color:#E4E4E7;padding:120px 0}
+.why-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.35}
+.why-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(17,17,17,.96) 0,rgba(17,17,17,.82) 50%,rgba(17,17,17,.6) 100%)}
+.why-in{position:relative;display:grid;grid-template-columns:1fr 1.1fr;gap:72px;align-items:start}
+.why-lead{font-size:18px;color:#D4D4D8;max-width:480px;margin:22px 0 32px}
+.btn2-light{background:#fff;color:var(--ink)}
+.btn2-light:hover{background:var(--accent);color:#fff}
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.14);border-radius:12px;overflow:hidden}
+.why-item{background:rgba(17,17,17,.82);padding:30px 28px;backdrop-filter:blur(4px)}
+.why-item .mono{color:var(--accent)}
+.why-item h3{color:#fff}
+.why-item p{color:#A1A1AA;font-size:15px;margin:0}
+.serve{padding:110px 0}
+.serve-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.serve-card{border:1px solid var(--line);border-radius:12px;padding:14px;transition:box-shadow .3s,border-color .3s}
+.serve-card:hover{border-color:#A1A1AA;box-shadow:0 18px 40px -22px rgba(24,24,27,.3)}
+.serve-card .ph{margin-bottom:6px}
+.serve-body{padding:14px 10px 12px}
+.cta2{padding:100px 0;background:var(--soft);border-top:1px solid var(--line)}
+.cta2-in{display:flex;justify-content:space-between;align-items:end;gap:40px;flex-wrap:wrap}
+.cta2 p{color:var(--text);font-size:17px;margin:14px 0 0}
+.foot{background:#111;color:#A1A1AA;padding:72px 0 28px;font-size:14.5px}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;padding-bottom:48px;border-bottom:1px solid #27272A}
+.foot h4{color:#fff;font-size:14px;font-weight:600;margin:6px 0 16px}
+.foot a{display:block;margin-bottom:10px}
+.foot a:hover{color:#fff}
+.foot p{margin:14px 0 0;line-height:1.7}
+.legal{padding-top:24px;font-size:12.5px;color:#71717A}
+@media (max-width:960px){
+ .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .why-in{grid-template-columns:1fr;gap:48px}
+ .serve-grid{grid-template-columns:1fr}
+ .facts{grid-template-columns:repeat(2,1fr)}
+ .facts div:nth-child(3){border-left:0;padding-left:0}
+ .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+ .steps,.why-grid{grid-template-columns:1fr}
+ .tile{width:150px;height:76px}
+ .intro,.process,.serve,.partners2,.why,.cta2{padding:72px 0}
+}
+.sol-head h2{font-family:Inter,sans-serif;font-weight:500;font-size:clamp(34px,4vw,54px);letter-spacing:-.04em;color:var(--char)}
+.card h3{font-family:Inter,sans-serif;letter-spacing:-.015em}
 </style>
 </head>
 <body>
@@ -218,9 +289,25 @@ nav a.on{color:var(--accent);box-shadow:none;padding:0}
  </div>
 </section>
 
-<section class="partners">
- <p class="mono">Technology partners we deploy and support</p>
- <div class="row"><div class="track" id="track"></div></div>
+<section class="intro">
+ <div class="wrap">
+  <span class="mono reveal">About Aoinexa</span>
+  <p class="statement reveal">Aoinexa Technologies is an IT system integrator based in Rohtak, Haryana. Since 2019 we have helped government bodies, institutions and businesses <span>plan, buy, install and run</span> the technology they depend on — with one accountable team from first survey to final sign-off.</p>
+  <div class="facts reveal">
+   <div><strong>2019</strong><span>Year incorporated</span></div>
+   <div><strong>07</strong><span>Solution areas</span></div>
+   <div><strong>30+</strong><span>Technology brands</span></div>
+   <div><strong>01</strong><span>Point of contact, start to finish</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="partners2" id="technology-partners">
+ <div class="wrap sec-head reveal">
+  <div><span class="mono">Brands we work with</span><h2 class="h2x">Technology partners</h2></div>
+  <p>Genuine products from the world’s leading OEMs — sourced, deployed and supported by Aoinexa.</p>
+ </div>
+ <div class="rows"><div class="row"><div class="track" style="animation-duration:44s"><span class="tile"><img src="assets/logos/cisco.png" alt="cisco"></span><span class="tile"><img src="assets/logos/fortinet.png" alt="fortinet"></span><span class="tile"><img src="assets/logos/hikvision.png" alt="hikvision"></span><span class="tile"><img src="assets/logos/juniper.png" alt="juniper"></span><span class="tile"><img src="assets/logos/dell.png" alt="dell"></span><span class="tile"><img src="assets/logos/hp.png" alt="hp"></span><span class="tile"><img src="assets/logos/sophos.png" alt="sophos"></span><span class="tile"><img src="assets/logos/poly.png" alt="poly"></span><span class="tile"><img src="assets/logos/yealink.png" alt="yealink"></span><span class="tile"><img src="assets/logos/zoom.png" alt="zoom"></span><span class="tile"><img src="assets/logos/microsoft.png" alt="microsoft"></span><span class="tile" aria-hidden="true"><img src="assets/logos/cisco.png" alt=""></span><span class="tile" aria-hidden="true"><img src="assets/logos/fortinet.png" alt=""></span><span class="tile" aria-hidden="true"><img src="assets/logos/hikvision.png" alt=""></span><span class="tile" aria-hidden="true"><img src="assets/logos/juniper.png" alt=""></span><span class="tile" aria-hidden="true"><img src="assets/logos/dell.png" alt=""></span><span class="tile" aria-hidden="true"><img src="assets/logos/hp.png" alt=""></span><span class="tile" aria-hidden="true"><img src="assets/logos/sophos.png" alt=""></span><span class="tile" aria-hidden="true"><img src="assets/logos/poly.png" alt=""></span><span class="tile" aria-hidden="true"><img src="assets/logos/yealink.png" alt=""></span><span class="tile" aria-hidden="true"><img src="assets/logos/zoom.png" alt=""></span><span class="tile" aria-hidden="true"><img src="assets/logos/microsoft.png" alt=""></span></div></div><div class="row"><div class="track rev" style="animation-duration:52s"><span class="tile"><img src="assets/logos/samsung.png" alt="samsung"></span><span class="tile"><img src="assets/logos/lg.png" alt="lg"></span><span class="tile"><img src="assets/logos/epson.png" alt="epson"></span><span class="tile"><img src="assets/logos/canon.png" alt="canon"></span><span class="tile"><img src="assets/logos/crestron.png" alt="crestron"></span><span class="tile"><img src="assets/logos/commscope.png" alt="commscope"></span><span class="tile"><img src="assets/logos/ruckus.png" alt="ruckus"></span><span class="tile"><img src="assets/logos/sennheiser.png" alt="sennheiser"></span><span class="tile"><img src="assets/logos/qsc.png" alt="qsc"></span><span class="tile"><img src="assets/logos/avaya.png" alt="avaya"></span><span class="tile"><img src="assets/logos/benq.png" alt="benq"></span><span class="tile" aria-hidden="true"><img src="assets/logos/samsung.png" alt=""></span><span class="tile" aria-hidden="true"><img src="assets/logos/lg.png" alt=""></span><span class="tile" aria-hidden="true"><img src="assets/logos/epson.png" alt=""></span><span class="tile" aria-hidden="true"><img src="assets/logos/canon.png" alt=""></span><span class="tile" aria-hidden="true"><img src="assets/logos/crestron.png" alt=""></span><span class="tile" aria-hidden="true"><img src="assets/logos/commscope.png" alt=""></span><span class="tile" aria-hidden="true"><img src="assets/logos/ruckus.png" alt=""></span><span class="tile" aria-hidden="true"><img src="assets/logos/sennheiser.png" alt=""></span><span class="tile" aria-hidden="true"><img src="assets/logos/qsc.png" alt=""></span><span class="tile" aria-hidden="true"><img src="assets/logos/avaya.png" alt=""></span><span class="tile" aria-hidden="true"><img src="assets/logos/benq.png" alt=""></span></div></div><div class="row"><div class="track" style="animation-duration:60s"><span class="tile"><img src="assets/logos/acer.png" alt="acer"></span><span class="tile"><img src="assets/logos/dlink.png" alt="dlink"></span><span class="tile"><img src="assets/logos/grandstream.png" alt="grandstream"></span><span class="tile"><img src="assets/logos/unify.png" alt="unify"></span><span class="tile"><img src="assets/logos/polycom.png" alt="polycom"></span><span class="tile"><img src="assets/logos/peoplelink.png" alt="peoplelink"></span><span class="tile"><img src="assets/logos/inp.png" alt="inp"></span><span class="tile"><img src="assets/logos/techgentia.png" alt="techgentia"></span><span class="tile"><img src="assets/logos/tvs.png" alt="tvs"></span><span class="tile"><img src="assets/logos/uniline.png" alt="uniline"></span><span class="tile" aria-hidden="true"><img src="assets/logos/acer.png" alt=""></span><span class="tile" aria-hidden="true"><img src="assets/logos/dlink.png" alt=""></span><span class="tile" aria-hidden="true"><img src="assets/logos/grandstream.png" alt=""></span><span class="tile" aria-hidden="true"><img src="assets/logos/unify.png" alt=""></span><span class="tile" aria-hidden="true"><img src="assets/logos/polycom.png" alt=""></span><span class="tile" aria-hidden="true"><img src="assets/logos/peoplelink.png" alt=""></span><span class="tile" aria-hidden="true"><img src="assets/logos/inp.png" alt=""></span><span class="tile" aria-hidden="true"><img src="assets/logos/techgentia.png" alt=""></span><span class="tile" aria-hidden="true"><img src="assets/logos/tvs.png" alt=""></span><span class="tile" aria-hidden="true"><img src="assets/logos/uniline.png" alt=""></span></div></div></div>
 </section>
 
 <section class="sol">
@@ -242,12 +329,82 @@ nav a.on{color:var(--accent);box-shadow:none;padding:0}
  </div>
 </section>
 
+<section class="process">
+ <div class="wrap">
+  <div class="sec-head reveal" style="padding:0">
+   <div><span class="mono">How we work</span><h2 class="h2x">Simple, start to finish.</h2></div>
+   <p>A clear four-step process, so you always know what happens next and who is responsible.</p>
+  </div>
+  <div class="steps">
+   <article class="step reveal"><div class="ph"><img src="assets/photos/assess.jpg" alt="Engineer assessing a site" loading="lazy"></div><span class="mono">Step 01</span><h3>Assess</h3><p>We study your site, users, existing systems and budget before recommending anything.</p></article>
+   <article class="step reveal"><div class="ph"><img src="assets/photos/design.jpg" alt="Solution design on paper" loading="lazy"></div><span class="mono">Step 02</span><h3>Design</h3><p>You get a clear solution design, a bill of materials and a transparent quote.</p></article>
+   <article class="step reveal"><div class="ph"><img src="assets/photos/deploy.jpg" alt="Installation in a server room" loading="lazy"></div><span class="mono">Step 03</span><h3>Deploy</h3><p>Certified engineers install, integrate and test everything — on schedule.</p></article>
+   <article class="step reveal"><div class="ph"><img src="assets/photos/support.jpg" alt="Support engineer on a call" loading="lazy"></div><span class="mono">Step 04</span><h3>Support</h3><p>Warranty handling, AMC and a single point of contact long after go-live.</p></article>
+  </div>
+ </div>
+</section>
+
+<section class="why">
+ <img class="why-bg" src="assets/photos/hero-datacenter.jpg" alt="" loading="lazy">
+ <div class="why-shade"></div>
+ <div class="wrap why-in">
+  <div class="reveal">
+   <span class="mono" style="color:#A1A1AA">Why Aoinexa</span>
+   <h2 class="h2x" style="color:#fff">One partner. Every layer. <span style="color:var(--accent)">No hand-offs.</span></h2>
+   <p class="why-lead">Most IT problems start in the gaps between vendors. We close them by owning the whole job — the design, the products, the installation and the support.</p>
+   <a href="about.html" class="btn2 btn2-light">More about us</a>
+  </div>
+  <div class="why-grid">
+   <div class="why-item reveal"><span class="mono">01</span><h3>Single point of accountability</h3><p>One team and one contact for design, supply, installation and support.</p></div>
+   <div class="why-item reveal"><span class="mono">02</span><h3>Genuine OEM products</h3><p>Sourced through authorised channels with full manufacturer warranty.</p></div>
+   <div class="why-item reveal"><span class="mono">03</span><h3>Government-ready</h3><p>Experienced with compliant procurement, documentation and secure deployments.</p></div>
+   <div class="why-item reveal"><span class="mono">04</span><h3>Support after go-live</h3><p>AMC, warranty handling and quick response when something needs attention.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="serve">
+ <div class="wrap">
+  <div class="sec-head reveal" style="padding:0">
+   <div><span class="mono">Who we work with</span><h2 class="h2x">Built for every scale.</h2></div>
+   <p>From a single office to multi-site campuses, we right-size the solution to the organisation.</p>
+  </div>
+  <div class="serve-grid">
+   <div class="serve-card reveal"><div class="ph"><img src="assets/photos/security.jpg" alt="Secure government IT" loading="lazy"></div><div class="serve-body"><span class="mono">01 · Public sector</span><h3>Government &amp; public sector</h3><p>Compliant procurement, secure deployments and complete documentation.</p></div></div>
+   <div class="serve-card reveal"><div class="ph"><img src="assets/photos/network.jpg" alt="Enterprise network" loading="lazy"></div><div class="serve-body"><span class="mono">02 · Enterprise</span><h3>Enterprises</h3><p>Scalable IT across offices, campuses and data centres, managed as one.</p></div></div>
+   <div class="serve-card reveal"><div class="ph"><img src="assets/photos/hardware.jpg" alt="Office IT hardware" loading="lazy"></div><div class="serve-body"><span class="mono">03 · SMB</span><h3>Growing businesses</h3><p>Right-sized IT that’s easy to manage today and ready to grow tomorrow.</p></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="partners2 alt" id="growth-partners">
+ <div class="wrap sec-head reveal">
+  <div><span class="mono">Organisations we’ve grown with</span><h2 class="h2x">Growth partners</h2></div>
+  <p>Trusted by government departments, PSUs and institutions across India.</p>
+ </div>
+ <div class="rows"><div class="row"><div class="track" style="animation-duration:44s"><span class="tile"><img src="assets/partners/aiims.png" alt="aiims"></span><span class="tile"><img src="assets/partners/bsf.png" alt="bsf"></span><span class="tile"><img src="assets/partners/census.png" alt="census"></span><span class="tile"><img src="assets/partners/cisf.png" alt="cisf"></span><span class="tile"><img src="assets/partners/cpri.png" alt="cpri"></span><span class="tile"><img src="assets/partners/epfo.png" alt="epfo"></span><span class="tile"><img src="assets/partners/fssai.png" alt="fssai"></span><span class="tile"><img src="assets/partners/icmr.png" alt="icmr"></span><span class="tile" aria-hidden="true"><img src="assets/partners/aiims.png" alt=""></span><span class="tile" aria-hidden="true"><img src="assets/partners/bsf.png" alt=""></span><span class="tile" aria-hidden="true"><img src="assets/partners/census.png" alt=""></span><span class="tile" aria-hidden="true"><img src="assets/partners/cisf.png" alt=""></span><span class="tile" aria-hidden="true"><img src="assets/partners/cpri.png" alt=""></span><span class="tile" aria-hidden="true"><img src="assets/partners/epfo.png" alt=""></span><span class="tile" aria-hidden="true"><img src="assets/partners/fssai.png" alt=""></span><span class="tile" aria-hidden="true"><img src="assets/partners/icmr.png" alt=""></span></div></div><div class="row"><div class="track rev" style="animation-duration:52s"><span class="tile"><img src="assets/partners/indianarmy.png" alt="indianarmy"></span><span class="tile"><img src="assets/partners/indianpost.png" alt="indianpost"></span><span class="tile"><img src="assets/partners/nalco.png" alt="nalco"></span><span class="tile"><img src="assets/partners/nic.png" alt="nic"></span><span class="tile"><img src="assets/partners/nixi.png" alt="nixi"></span><span class="tile"><img src="assets/partners/northernrailway.png" alt="northernrailway"></span><span class="tile"><img src="assets/partners/remc.png" alt="remc"></span><span class="tile"><img src="assets/partners/uppolice.png" alt="uppolice"></span><span class="tile" aria-hidden="true"><img src="assets/partners/indianarmy.png" alt=""></span><span class="tile" aria-hidden="true"><img src="assets/partners/indianpost.png" alt=""></span><span class="tile" aria-hidden="true"><img src="assets/partners/nalco.png" alt=""></span><span class="tile" aria-hidden="true"><img src="assets/partners/nic.png" alt=""></span><span class="tile" aria-hidden="true"><img src="assets/partners/nixi.png" alt=""></span><span class="tile" aria-hidden="true"><img src="assets/partners/northernrailway.png" alt=""></span><span class="tile" aria-hidden="true"><img src="assets/partners/remc.png" alt=""></span><span class="tile" aria-hidden="true"><img src="assets/partners/uppolice.png" alt=""></span></div></div></div>
+</section>
+
+<section class="cta2">
+ <div class="wrap cta2-in reveal">
+  <div><span class="mono">Start a project</span><h2 class="h2x">Have a project in mind?</h2><p>Tell us what you need. We’ll come back with clear next steps and a transparent quote.</p></div>
+  <div class="ctas"><a href="contact.html" class="btn2 btn2-dark">Start a conversation</a><a href="mailto:aoinexa@gmail.com" class="btn2 btn2-soft">aoinexa@gmail.com</a></div>
+ </div>
+</section>
+
+<footer class="foot">
+ <div class="wrap foot-grid">
+  <div><a href="index.html" class="logo" style="color:#fff">aoinexa<i></i></a><p>Aoinexa Technologies Pvt Ltd<br>Shop No. 6, Delhi Road, Medical Mor,<br>Sanjay Colony, Rohtak, Haryana 124001</p></div>
+  <div><h4>Solutions</h4><a href="solutions.html#network">Network Infrastructure</a><a href="solutions.html#security">Cybersecurity</a><a href="solutions.html#video">Video Conferencing</a><a href="solutions.html#analytics">AI &amp; Video Analytics</a><a href="solutions.html#storage">Data Storage &amp; Servers</a></div>
+  <div><h4>Company</h4><a href="about.html">About us</a><a href="#technology-partners">Technology partners</a><a href="#growth-partners">Growth partners</a><a href="contact.html">Contact</a></div>
+  <div><h4>Reach us</h4><a href="mailto:aoinexa@gmail.com">aoinexa@gmail.com</a><p>Mon–Sat · 10:00 AM – 6:00 PM</p></div>
+ </div>
+ <div class="wrap legal">© 2026 Aoinexa Technologies Private Limited (formerly Mank Trading Private Limited) · CIN U62090HR2019PTC080064 · GSTIN 06AAMCM6402F1ZM</div>
+</footer>
+
 <script>
 (function () {
-  var logos = ['cisco','fortinet','hikvision','juniper','dell','hp','sophos','poly','yealink','zoom','microsoft','samsung','lg','epson','canon','crestron','commscope','ruckus','sennheiser','qsc','avaya','benq','acer','dlink','grandstream','unify'];
-  var t = document.getElementById('track'), html = '';
-  logos.concat(logos).forEach(function (n, i) { html += '<img src="assets/logos/' + n + '.png" alt="' + (i < logos.length ? n : '') + '" loading="lazy">'; });
-  t.innerHTML = html;
+
 
   var sw = document.querySelector('.sheet-wrap');
   if (sw) window.addEventListener('scroll', function () {
