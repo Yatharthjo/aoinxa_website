@@ -13,47 +13,47 @@
 <script src="assets/js/vendor/ScrollTrigger.min.js" defer></script>
 <script src="assets/js/vendor/ScrollSmoother.min.js" defer></script>
 <script src="assets/js/vendor/SplitText.min.js" defer></script>
+<script src="assets/js/scenes.js" defer></script>
 <script src="assets/js/site.js" defer></script>
 </head>
 <body>
 <header>
  <div class="wrap">
-  <a href="index.html" class="logo" aria-label="Aoinexa home">aoinexa<i></i></a>
-  <div class="navr"><nav id="menu"><a href="index.html" class="on" aria-current="page">Home</a><a href="solutions.html">Solutions</a><a href="about.html">About us</a><a href="contact.html">Contact</a></nav>
-  <a href="contact.html" class="btn2 btn2-dark btn2-sm hide-sm">Book a site survey</a>
+  <a href="#home" class="logo" aria-label="Aoinexa home">aoinexa<i></i></a>
+  <div class="navr"><nav id="menu">
+   <a href="#home" class="on">Home</a>
+   <div class="dd"><a href="#solutions">Solutions <span class="car" aria-hidden="true">▾</span></a><div class="dd-menu"><a href="#network"><span class="mono">01</span>Network Infrastructure</a><a href="#security"><span class="mono">02</span>Cybersecurity</a><a href="#video"><span class="mono">03</span>Video Conferencing</a><a href="#analytics"><span class="mono">04</span>AI &amp; Video Analytics</a><a href="#storage"><span class="mono">05</span>Data Storage &amp; Servers</a><a href="#management"><span class="mono">06</span>Enterprise Management</a><a href="#hardware"><span class="mono">07</span>IT Hardware</a></div></div>
+   <a href="#about">About us</a>
+   <a href="#contact">Contact</a>
+  </nav>
+  <a href="#contact" class="btn2 btn2-dark btn2-sm hide-sm">Book a site survey</a>
   <button class="menu-btn" aria-label="Open menu" aria-controls="menu" aria-expanded="false"><span></span><span></span></button></div>
  </div>
 </header>
 <div id="smooth-wrapper"><div id="smooth-content">
-<section class="hero2 seqhero">
+<div class="chap" id="home">
+<section class="seqs" data-scene="switch" data-len="3400" data-mlen="2400" aria-label="Introduction">
  <div class="seq-grid" aria-hidden="true"></div>
- <div class="seq-stage" aria-hidden="true" data-frames="120">
-  <img class="seq-poster" src="assets/seq/f000.webp" alt="" width="1200" height="900" fetchpriority="high">
-  <canvas class="seq-cv"></canvas>
-  <div class="seq-hud mono"><span>AX-001 &middot; 1U ACCESS SWITCH</span><span>FRAME <b class="seq-n">000</b> / 119</span></div>
- </div>
-<div class="wrap hero2-in">
+ <canvas class="seq-cv" aria-hidden="true"></canvas>
+ <div class="seq-fade" aria-hidden="true"></div>
+ <div class="seq-hud mono" aria-hidden="true"><span>AX-001 &middot; 1U ACCESS SWITCH</span><span>FRAME <b class="seq-n">000</b> / 240</span></div>
+ <div class="wrap seq-intro">
   <h1 class="big">Engineering<br>The <span>Connected</span><br>Enterprise</h1>
-  <div class="hero2-foot">
-   <div>
-    <p class="lead2">Aoinexa designs, supplies and supports the networks, security, video collaboration and AI surveillance that modern organisations run on.</p>
-    <div class="ctas">
-     <a href="solutions.html" class="btn2 btn2-dark">Explore our solutions</a>
-     <a href="contact.html" class="btn2 btn2-soft"><span class="spark">✦</span> Request a site survey</a>
-    </div>
-   </div>
-   <p class="aside">From site survey to lifetime support — one accountable partner for every layer of your IT.</p>
+  <p class="lead2">Aoinexa designs, supplies and supports the networks, security, video collaboration and AI surveillance that modern organisations run on.</p>
+  <div class="ctas">
+   <a href="#solutions" class="btn2 btn2-dark">Explore our solutions</a>
+   <a href="#contact" class="btn2 btn2-soft"><span class="spark">✦</span> Request a site survey</a>
   </div>
+  <span class="seq-hint mono">Scroll to explore ↓</span>
  </div>
  <div class="wrap seq-caps">
-  <div class="seq-cap"><span class="seq-k mono">01 / Design</span><h2 class="seq-h">Every system starts as a drawing.</h2><p>We survey your site and engineer the network on paper before a single cable is pulled.</p></div>
-  <div class="seq-cap"><span class="seq-k mono">02 / Source</span><h2 class="seq-h">Genuine hardware from leading OEMs.</h2><p>Switches, firewalls, servers and AV equipment through authorised channels, with full warranty.</p></div>
-  <div class="seq-cap"><span class="seq-k mono">03 / Integrate</span><h2 class="seq-h">Installed and tested by certified engineers.</h2><p>Every component is fitted, configured and validated against the design.</p></div>
-  <div class="seq-cap"><span class="seq-k mono">04 / Support</span><h2 class="seq-h">Supported long after go-live.</h2><p>Monitoring, maintenance and on-site service for the life of your system.</p></div>
+  <div class="seq-cap"><span class="seq-k mono">01 / Design</span><h3 class="seq-h">Every system starts as a drawing.</h3><p>We survey your site and engineer the network on paper before a single cable is pulled.</p></div>
+  <div class="seq-cap"><span class="seq-k mono">02 / Source</span><h3 class="seq-h">Genuine hardware from leading OEMs.</h3><p>Switches, firewalls, servers and AV equipment through authorised channels, with full warranty.</p></div>
+  <div class="seq-cap"><span class="seq-k mono">03 / Integrate</span><h3 class="seq-h">Installed and tested by certified engineers.</h3><p>Every component is fitted, configured and validated against the design.</p></div>
+  <div class="seq-cap"><span class="seq-k mono">04 / Support</span><h3 class="seq-h">Supported long after go-live.</h3><p>Monitoring, maintenance and on-site service for the life of your system.</p></div>
  </div>
  <div class="seq-prog" aria-hidden="true"><i></i></div>
 </section>
-
 <section class="intro">
  <div class="wrap">
   <span class="mono reveal">About Aoinexa</span>
@@ -66,56 +66,13 @@
   </div>
  </div>
 </section>
-
 <section class="partners2" id="technology-partners">
  <div class="wrap sec-head reveal">
   <div><span class="mono">Brands we work with</span><h2 class="h2x">Technology partners</h2></div>
   <p>Genuine products from the world’s leading OEMs — sourced, installed and supported by Aoinexa.</p>
  </div>
- <div class="rows"><div class="row"><div class="track" style="animation-duration:44s"><span class="tile"><img src="assets/logos/cisco.png" alt="cisco"></span><span class="tile"><img src="assets/logos/fortinet.png" alt="fortinet"></span><span class="tile"><img src="assets/logos/hikvision.png" alt="hikvision"></span><span class="tile"><img src="assets/logos/juniper.png" alt="juniper"></span><span class="tile"><img src="assets/logos/dell.png" alt="dell"></span><span class="tile"><img src="assets/logos/hp.png" alt="hp"></span><span class="tile"><img src="assets/logos/sophos.png" alt="sophos"></span><span class="tile"><img src="assets/logos/poly.png" alt="poly"></span><span class="tile"><img src="assets/logos/yealink.png" alt="yealink"></span><span class="tile"><img src="assets/logos/zoom.png" alt="zoom"></span><span class="tile"><img src="assets/logos/microsoft.png" alt="microsoft"></span><span class="tile" aria-hidden="true"><img src="assets/logos/cisco.png" alt=""></span><span class="tile" aria-hidden="true"><img src="assets/logos/fortinet.png" alt=""></span><span class="tile" aria-hidden="true"><img src="assets/logos/hikvision.png" alt=""></span><span class="tile" aria-hidden="true"><img src="assets/logos/juniper.png" alt=""></span><span class="tile" aria-hidden="true"><img src="assets/logos/dell.png" alt=""></span><span class="tile" aria-hidden="true"><img src="assets/logos/hp.png" alt=""></span><span class="tile" aria-hidden="true"><img src="assets/logos/sophos.png" alt=""></span><span class="tile" aria-hidden="true"><img src="assets/logos/poly.png" alt=""></span><span class="tile" aria-hidden="true"><img src="assets/logos/yealink.png" alt=""></span><span class="tile" aria-hidden="true"><img src="assets/logos/zoom.png" alt=""></span><span class="tile" aria-hidden="true"><img src="assets/logos/microsoft.png" alt=""></span></div></div><div class="row"><div class="track rev" style="animation-duration:52s"><span class="tile"><img src="assets/logos/samsung.png" alt="samsung"></span><span class="tile"><img src="assets/logos/lg.png" alt="lg"></span><span class="tile"><img src="assets/logos/epson.png" alt="epson"></span><span class="tile"><img src="assets/logos/canon.png" alt="canon"></span><span class="tile"><img src="assets/logos/crestron.png" alt="crestron"></span><span class="tile"><img src="assets/logos/commscope.png" alt="commscope"></span><span class="tile"><img src="assets/logos/ruckus.png" alt="ruckus"></span><span class="tile"><img src="assets/logos/sennheiser.png" alt="sennheiser"></span><span class="tile"><img src="assets/logos/qsc.png" alt="qsc"></span><span class="tile"><img src="assets/logos/avaya.png" alt="avaya"></span><span class="tile"><img src="assets/logos/benq.png" alt="benq"></span><span class="tile" aria-hidden="true"><img src="assets/logos/samsung.png" alt=""></span><span class="tile" aria-hidden="true"><img src="assets/logos/lg.png" alt=""></span><span class="tile" aria-hidden="true"><img src="assets/logos/epson.png" alt=""></span><span class="tile" aria-hidden="true"><img src="assets/logos/canon.png" alt=""></span><span class="tile" aria-hidden="true"><img src="assets/logos/crestron.png" alt=""></span><span class="tile" aria-hidden="true"><img src="assets/logos/commscope.png" alt=""></span><span class="tile" aria-hidden="true"><img src="assets/logos/ruckus.png" alt=""></span><span class="tile" aria-hidden="true"><img src="assets/logos/sennheiser.png" alt=""></span><span class="tile" aria-hidden="true"><img src="assets/logos/qsc.png" alt=""></span><span class="tile" aria-hidden="true"><img src="assets/logos/avaya.png" alt=""></span><span class="tile" aria-hidden="true"><img src="assets/logos/benq.png" alt=""></span></div></div><div class="row"><div class="track" style="animation-duration:60s"><span class="tile"><img src="assets/logos/acer.png" alt="acer"></span><span class="tile"><img src="assets/logos/dlink.png" alt="dlink"></span><span class="tile"><img src="assets/logos/grandstream.png" alt="grandstream"></span><span class="tile"><img src="assets/logos/unify.png" alt="unify"></span><span class="tile"><img src="assets/logos/polycom.png" alt="polycom"></span><span class="tile"><img src="assets/logos/peoplelink.png" alt="peoplelink"></span><span class="tile"><img src="assets/logos/inp.png" alt="inp"></span><span class="tile"><img src="assets/logos/techgentia.png" alt="techgentia"></span><span class="tile"><img src="assets/logos/tvs.png" alt="tvs"></span><span class="tile"><img src="assets/logos/uniline.png" alt="uniline"></span><span class="tile" aria-hidden="true"><img src="assets/logos/acer.png" alt=""></span><span class="tile" aria-hidden="true"><img src="assets/logos/dlink.png" alt=""></span><span class="tile" aria-hidden="true"><img src="assets/logos/grandstream.png" alt=""></span><span class="tile" aria-hidden="true"><img src="assets/logos/unify.png" alt=""></span><span class="tile" aria-hidden="true"><img src="assets/logos/polycom.png" alt=""></span><span class="tile" aria-hidden="true"><img src="assets/logos/peoplelink.png" alt=""></span><span class="tile" aria-hidden="true"><img src="assets/logos/inp.png" alt=""></span><span class="tile" aria-hidden="true"><img src="assets/logos/techgentia.png" alt=""></span><span class="tile" aria-hidden="true"><img src="assets/logos/tvs.png" alt=""></span><span class="tile" aria-hidden="true"><img src="assets/logos/uniline.png" alt=""></span></div></div></div>
+ <div class="rows"><div class="row"><div class="track" style="animation-duration:44s"><span class="tile"><img decoding="async" src="assets/logos/cisco.png" alt="cisco"></span><span class="tile"><img decoding="async" src="assets/logos/fortinet.png" alt="fortinet"></span><span class="tile"><img decoding="async" src="assets/logos/hikvision.png" alt="hikvision"></span><span class="tile"><img decoding="async" src="assets/logos/juniper.png" alt="juniper"></span><span class="tile"><img decoding="async" src="assets/logos/dell.png" alt="dell"></span><span class="tile"><img decoding="async" src="assets/logos/hp.png" alt="hp"></span><span class="tile"><img decoding="async" src="assets/logos/sophos.png" alt="sophos"></span><span class="tile"><img decoding="async" src="assets/logos/poly.png" alt="poly"></span><span class="tile"><img decoding="async" src="assets/logos/yealink.png" alt="yealink"></span><span class="tile"><img decoding="async" src="assets/logos/zoom.png" alt="zoom"></span><span class="tile"><img decoding="async" src="assets/logos/microsoft.png" alt="microsoft"></span><span class="tile" aria-hidden="true"><img decoding="async" src="assets/logos/cisco.png" alt=""></span><span class="tile" aria-hidden="true"><img decoding="async" src="assets/logos/fortinet.png" alt=""></span><span class="tile" aria-hidden="true"><img decoding="async" src="assets/logos/hikvision.png" alt=""></span><span class="tile" aria-hidden="true"><img decoding="async" src="assets/logos/juniper.png" alt=""></span><span class="tile" aria-hidden="true"><img decoding="async" src="assets/logos/dell.png" alt=""></span><span class="tile" aria-hidden="true"><img decoding="async" src="assets/logos/hp.png" alt=""></span><span class="tile" aria-hidden="true"><img decoding="async" src="assets/logos/sophos.png" alt=""></span><span class="tile" aria-hidden="true"><img decoding="async" src="assets/logos/poly.png" alt=""></span><span class="tile" aria-hidden="true"><img decoding="async" src="assets/logos/yealink.png" alt=""></span><span class="tile" aria-hidden="true"><img decoding="async" src="assets/logos/zoom.png" alt=""></span><span class="tile" aria-hidden="true"><img decoding="async" src="assets/logos/microsoft.png" alt=""></span></div></div><div class="row"><div class="track rev" style="animation-duration:52s"><span class="tile"><img decoding="async" src="assets/logos/samsung.png" alt="samsung"></span><span class="tile"><img decoding="async" src="assets/logos/lg.png" alt="lg"></span><span class="tile"><img decoding="async" src="assets/logos/epson.png" alt="epson"></span><span class="tile"><img decoding="async" src="assets/logos/canon.png" alt="canon"></span><span class="tile"><img decoding="async" src="assets/logos/crestron.png" alt="crestron"></span><span class="tile"><img decoding="async" src="assets/logos/commscope.png" alt="commscope"></span><span class="tile"><img decoding="async" src="assets/logos/ruckus.png" alt="ruckus"></span><span class="tile"><img decoding="async" src="assets/logos/sennheiser.png" alt="sennheiser"></span><span class="tile"><img decoding="async" src="assets/logos/qsc.png" alt="qsc"></span><span class="tile"><img decoding="async" src="assets/logos/avaya.png" alt="avaya"></span><span class="tile"><img decoding="async" src="assets/logos/benq.png" alt="benq"></span><span class="tile" aria-hidden="true"><img decoding="async" src="assets/logos/samsung.png" alt=""></span><span class="tile" aria-hidden="true"><img decoding="async" src="assets/logos/lg.png" alt=""></span><span class="tile" aria-hidden="true"><img decoding="async" src="assets/logos/epson.png" alt=""></span><span class="tile" aria-hidden="true"><img decoding="async" src="assets/logos/canon.png" alt=""></span><span class="tile" aria-hidden="true"><img decoding="async" src="assets/logos/crestron.png" alt=""></span><span class="tile" aria-hidden="true"><img decoding="async" src="assets/logos/commscope.png" alt=""></span><span class="tile" aria-hidden="true"><img decoding="async" src="assets/logos/ruckus.png" alt=""></span><span class="tile" aria-hidden="true"><img decoding="async" src="assets/logos/sennheiser.png" alt=""></span><span class="tile" aria-hidden="true"><img decoding="async" src="assets/logos/qsc.png" alt=""></span><span class="tile" aria-hidden="true"><img decoding="async" src="assets/logos/avaya.png" alt=""></span><span class="tile" aria-hidden="true"><img decoding="async" src="assets/logos/benq.png" alt=""></span></div></div><div class="row"><div class="track" style="animation-duration:60s"><span class="tile"><img decoding="async" src="assets/logos/acer.png" alt="acer"></span><span class="tile"><img decoding="async" src="assets/logos/dlink.png" alt="dlink"></span><span class="tile"><img decoding="async" src="assets/logos/grandstream.png" alt="grandstream"></span><span class="tile"><img decoding="async" src="assets/logos/unify.png" alt="unify"></span><span class="tile"><img decoding="async" src="assets/logos/polycom.png" alt="polycom"></span><span class="tile"><img decoding="async" src="assets/logos/peoplelink.png" alt="peoplelink"></span><span class="tile"><img decoding="async" src="assets/logos/inp.png" alt="inp"></span><span class="tile"><img decoding="async" src="assets/logos/techgentia.png" alt="techgentia"></span><span class="tile"><img decoding="async" src="assets/logos/tvs.png" alt="tvs"></span><span class="tile"><img decoding="async" src="assets/logos/uniline.png" alt="uniline"></span><span class="tile" aria-hidden="true"><img decoding="async" src="assets/logos/acer.png" alt=""></span><span class="tile" aria-hidden="true"><img decoding="async" src="assets/logos/dlink.png" alt=""></span><span class="tile" aria-hidden="true"><img decoding="async" src="assets/logos/grandstream.png" alt=""></span><span class="tile" aria-hidden="true"><img decoding="async" src="assets/logos/unify.png" alt=""></span><span class="tile" aria-hidden="true"><img decoding="async" src="assets/logos/polycom.png" alt=""></span><span class="tile" aria-hidden="true"><img decoding="async" src="assets/logos/peoplelink.png" alt=""></span><span class="tile" aria-hidden="true"><img decoding="async" src="assets/logos/inp.png" alt=""></span><span class="tile" aria-hidden="true"><img decoding="async" src="assets/logos/techgentia.png" alt=""></span><span class="tile" aria-hidden="true"><img decoding="async" src="assets/logos/tvs.png" alt=""></span><span class="tile" aria-hidden="true"><img decoding="async" src="assets/logos/uniline.png" alt=""></span></div></div></div>
 </section>
-
-<section class="hz" id="solutions-frames">
- <div class="wrap hz-head">
-  <div><span class="mono">What we do · 07 practice areas</span><h2 class="h2x">Seven solution areas. One accountable partner.</h2></div>
-  <div class="hz-count mono"><span class="hz-cur">01</span> / 07</div>
- </div>
- <div class="hz-track"><article class="hz-panel">
-  <div class="hz-img"><img src="assets/photos/network.jpg" alt="Network Infrastructure"></div>
-  <div class="hz-txt"><span class="mono">01 / 07</span><h3>Network Infrastructure</h3><p>Fast, resilient wired and wireless networks for offices, campuses and data centres.</p><ul class="ticks"><li>Managed L2 / L3 switches</li><li>Enterprise routers &amp; SD-WAN</li><li>Wi-Fi access points &amp; controllers</li><li>Structured cabling — copper &amp; fibre</li></ul>
-  <a href="solutions.html#network" class="more">Learn more <span class="ar">→</span></a></div>
- </article><article class="hz-panel">
-  <div class="hz-img"><img src="assets/photos/security.jpg" alt="Cybersecurity"></div>
-  <div class="hz-txt"><span class="mono">02 / 07</span><h3>Cybersecurity</h3><p>Layered protection for your network, users, devices and data.</p><ul class="ticks"><li>Next-generation firewalls &amp; UTM</li><li>Endpoint protection &amp; EDR</li><li>Email &amp; web security</li><li>Secure remote access / VPN</li></ul>
-  <a href="solutions.html#security" class="more">Learn more <span class="ar">→</span></a></div>
- </article><article class="hz-panel">
-  <div class="hz-img"><img src="assets/photos/video.jpg" alt="Video Conferencing"></div>
-  <div class="hz-txt"><span class="mono">03 / 07</span><h3>Video Conferencing</h3><p>Meeting spaces where every voice and face comes through clearly.</p><ul class="ticks"><li>Room &amp; huddle conferencing systems</li><li>PTZ &amp; USB conference cameras</li><li>Speakerphones &amp; ceiling microphones</li><li>Interactive flat panels &amp; displays</li></ul>
-  <a href="solutions.html#video" class="more">Learn more <span class="ar">→</span></a></div>
- </article><article class="hz-panel">
-  <div class="hz-img"><img src="assets/photos/cctv.jpg" alt="AI &amp; Video Analytics"></div>
-  <div class="hz-txt"><span class="mono">04 / 07</span><h3>AI &amp; Video Analytics</h3><p>Surveillance that does more than record — it detects, counts and alerts.</p><ul class="ticks"><li>IP cameras &amp; NVRs</li><li>Video management software (VMS)</li><li>Face recognition &amp; attendance</li><li>ANPR — number-plate recognition</li></ul>
-  <a href="solutions.html#analytics" class="more">Learn more <span class="ar">→</span></a></div>
- </article><article class="hz-panel">
-  <div class="hz-img"><img src="assets/photos/storage.jpg" alt="Data Storage &amp; Servers"></div>
-  <div class="hz-txt"><span class="mono">05 / 07</span><h3>Data Storage &amp; Servers</h3><p>Compute and storage sized for today, ready for tomorrow.</p><ul class="ticks"><li>Rack &amp; tower servers</li><li>NAS &amp; SAN storage</li><li>Backup &amp; disaster recovery</li><li>Virtualisation &amp; HCI</li></ul>
-  <a href="solutions.html#storage" class="more">Learn more <span class="ar">→</span></a></div>
- </article><article class="hz-panel">
-  <div class="hz-img"><img src="assets/photos/dashboard.jpg" alt="Enterprise Management"></div>
-  <div class="hz-txt"><span class="mono">06 / 07</span><h3>Enterprise Management</h3><p>Complete visibility and control over your IT estate.</p><ul class="ticks"><li>Network monitoring systems (NMS)</li><li>IT asset &amp; inventory management</li><li>Helpdesk &amp; ticketing</li><li>Centralised log management</li></ul>
-  <a href="solutions.html#management" class="more">Learn more <span class="ar">→</span></a></div>
- </article><article class="hz-panel">
-  <div class="hz-img"><img src="assets/photos/hardware.jpg" alt="IT Hardware"></div>
-  <div class="hz-txt"><span class="mono">07 / 07</span><h3>IT Hardware</h3><p>Reliable devices for every desk, from a single supplier.</p><ul class="ticks"><li>Desktops &amp; all-in-ones</li><li>Laptops &amp; workstations</li><li>Printers &amp; multifunction devices</li><li>Monitors &amp; peripherals</li></ul>
-  <a href="solutions.html#hardware" class="more">Learn more <span class="ar">→</span></a></div>
- </article><article class="hz-panel hz-cta">
-  <div class="hz-txt"><span class="mono">Not sure where to start?</span><h3>Talk to an engineer about your requirement.</h3>
-  <p>Tell us your goals — we’ll recommend the right setup and send a clear proposal.</p>
-  <a href="contact.html" class="btn2 btn2-light">Start a conversation <span class="ar">→</span></a></div>
- </article></div>
- <div class="wrap"><div class="hz-bar"><i></i></div></div>
-</section>
-
 <section class="process">
  <div class="wrap">
   <div class="sec-head reveal" style="padding:0">
@@ -123,33 +80,197 @@
    <p>A clear four-step process, so you always know what happens next and who is responsible.</p>
   </div>
   <div class="steps">
-   <article class="step reveal"><div class="ph"><img data-speed="auto" src="assets/photos/assess.jpg" alt="Engineer assessing a site" loading="lazy"></div><span class="mono">Step 01</span><h3>Assess</h3><p>We study your site, users, existing systems and budget before recommending anything.</p></article>
-   <article class="step reveal"><div class="ph"><img data-speed="auto" src="assets/photos/design.jpg" alt="Solution design on paper" loading="lazy"></div><span class="mono">Step 02</span><h3>Design</h3><p>You get a clear solution design, a bill of materials and a transparent quote.</p></article>
-   <article class="step reveal"><div class="ph"><img data-speed="auto" src="assets/photos/deploy.jpg" alt="Installation in a server room" loading="lazy"></div><span class="mono">Step 03</span><h3>Install</h3><p>Certified engineers install, integrate and test everything — on schedule.</p></article>
-   <article class="step reveal"><div class="ph"><img data-speed="auto" src="assets/photos/support.jpg" alt="Support engineer on a call" loading="lazy"></div><span class="mono">Step 04</span><h3>Support</h3><p>Warranty handling, AMC and a single point of contact long after go-live.</p></article>
+   <article class="step reveal"><div class="ph"><img data-speed="auto" decoding="async" src="assets/photos/assess.jpg" alt="Engineer assessing a site"></div><span class="mono">Step 01</span><h3>Assess</h3><p>We study your site, users, existing systems and budget before recommending anything.</p></article>
+   <article class="step reveal"><div class="ph"><img data-speed="auto" decoding="async" src="assets/photos/design.jpg" alt="Solution design on paper"></div><span class="mono">Step 02</span><h3>Design</h3><p>You get a clear solution design, a bill of materials and a transparent quote.</p></article>
+   <article class="step reveal"><div class="ph"><img data-speed="auto" decoding="async" src="assets/photos/deploy.jpg" alt="Installation in a server room"></div><span class="mono">Step 03</span><h3>Install</h3><p>Certified engineers install, integrate and test everything — on schedule.</p></article>
+   <article class="step reveal"><div class="ph"><img data-speed="auto" decoding="async" src="assets/photos/support.jpg" alt="Support engineer on a call"></div><span class="mono">Step 04</span><h3>Support</h3><p>Warranty handling, AMC and a single point of contact long after go-live.</p></article>
   </div>
  </div>
 </section>
-
+</div>
+<div class="chap" id="solutions">
+<section class="seqs" data-scene="rack" data-len="5600" data-mlen="3800" aria-label="Solutions overview">
+ <div class="seq-grid" aria-hidden="true"></div>
+ <canvas class="seq-cv" aria-hidden="true"></canvas>
+ <div class="seq-fade" aria-hidden="true"></div>
+ <div class="seq-hud mono" aria-hidden="true"><span>AX-200 &middot; 24U NETWORK RACK</span><span>FRAME <b class="seq-n">000</b> / 240</span></div>
+ <div class="wrap seq-intro">
+  <span class="mono seq-kick">Solutions</span>
+  <h2 class="big seq-big">Everything your IT <span>runs on.</span></h2>
+  <p class="lead2">Seven practice areas, genuine OEM products and one team to design, install and support them. Scroll to fill the rack.</p>
+  <div class="ctas"><a href="#network" class="btn2 btn2-dark">Jump to the details</a><a href="#contact" class="btn2 btn2-soft">Request a quote</a></div>
+ </div>
+ <div class="wrap seq-caps">
+  <div class="seq-cap"><span class="seq-k mono">01 / Solution</span><h3 class="seq-h">Network Infrastructure</h3><p>Fast, resilient wired and wireless networks for offices, campuses and data centres.</p><a class="seq-link" href="#network">View details <span class="ar">→</span></a></div>
+  <div class="seq-cap"><span class="seq-k mono">02 / Solution</span><h3 class="seq-h">Cybersecurity</h3><p>Layered protection for your network, users, devices and data.</p><a class="seq-link" href="#security">View details <span class="ar">→</span></a></div>
+  <div class="seq-cap"><span class="seq-k mono">03 / Solution</span><h3 class="seq-h">Video Conferencing</h3><p>Meeting spaces where every voice and face comes through clearly.</p><a class="seq-link" href="#video">View details <span class="ar">→</span></a></div>
+  <div class="seq-cap"><span class="seq-k mono">04 / Solution</span><h3 class="seq-h">AI &amp; Video Analytics</h3><p>Surveillance that does more than record — it detects, counts and alerts.</p><a class="seq-link" href="#analytics">View details <span class="ar">→</span></a></div>
+  <div class="seq-cap"><span class="seq-k mono">05 / Solution</span><h3 class="seq-h">Data Storage &amp; Servers</h3><p>Compute and storage sized for today, ready for tomorrow.</p><a class="seq-link" href="#storage">View details <span class="ar">→</span></a></div>
+  <div class="seq-cap"><span class="seq-k mono">06 / Solution</span><h3 class="seq-h">Enterprise Management</h3><p>Complete visibility and control over your IT estate.</p><a class="seq-link" href="#management">View details <span class="ar">→</span></a></div>
+  <div class="seq-cap"><span class="seq-k mono">07 / Solution</span><h3 class="seq-h">IT Hardware</h3><p>Reliable devices for every desk, from a single supplier.</p><a class="seq-link" href="#hardware">View details <span class="ar">→</span></a></div>
+ </div>
+ <div class="seq-prog" aria-hidden="true"><i></i></div>
+</section>
+<section class="solb" id="network">
+ <div class="wrap solb-in">
+  <figure class="fig reveal"><div class="ph"><img data-speed="auto" decoding="async" src="assets/photos/network.jpg" alt="Network Infrastructure"></div><figcaption class="mono">Fig. 01 — Network Infrastructure</figcaption></figure>
+  <div class="solb-txt reveal">
+   <span class="mono">01 / 07</span>
+   <h2 class="h2x">Network Infrastructure</h2>
+   <p class="lead3">Fast, resilient wired and wireless networks for offices, campuses and data centres.</p>
+   <span class="mono sub">What’s included</span>
+   <ul class="ticks"><li>Managed L2 / L3 switches</li><li>Enterprise routers &amp; SD-WAN</li><li>Wi-Fi access points &amp; controllers</li><li>Structured cabling — copper &amp; fibre</li><li>Racks, PDUs &amp; passive components</li><li>Network design &amp; site surveys</li></ul>
+   <span class="mono sub">Brands we work with</span>
+   <div class="brands"><span class="btile"><img decoding="async" src="assets/logos/cisco.png" alt="cisco"></span><span class="btile"><img decoding="async" src="assets/logos/juniper.png" alt="juniper"></span><span class="btile"><img decoding="async" src="assets/logos/ruckus.png" alt="ruckus"></span><span class="btile"><img decoding="async" src="assets/logos/commscope.png" alt="commscope"></span><span class="btile"><img decoding="async" src="assets/logos/dlink.png" alt="dlink"></span></div>
+   <a href="#contact" class="btn2 btn2-dark">Enquire about networking <span class="ar">→</span></a>
+  </div>
+ </div>
+</section>
+<section class="solb flip" id="security">
+ <div class="wrap solb-in">
+  <figure class="fig reveal"><div class="ph"><img data-speed="auto" decoding="async" src="assets/photos/security.jpg" alt="Cybersecurity"></div><figcaption class="mono">Fig. 02 — Cybersecurity</figcaption></figure>
+  <div class="solb-txt reveal">
+   <span class="mono">02 / 07</span>
+   <h2 class="h2x">Cybersecurity</h2>
+   <p class="lead3">Layered protection for your network, users, devices and data.</p>
+   <span class="mono sub">What’s included</span>
+   <ul class="ticks"><li>Next-generation firewalls &amp; UTM</li><li>Endpoint protection &amp; EDR</li><li>Email &amp; web security</li><li>Secure remote access / VPN</li><li>Identity &amp; access management</li><li>Security audits &amp; hardening</li></ul>
+   <span class="mono sub">Brands we work with</span>
+   <div class="brands"><span class="btile"><img decoding="async" src="assets/logos/fortinet.png" alt="fortinet"></span><span class="btile"><img decoding="async" src="assets/logos/sophos.png" alt="sophos"></span><span class="btile"><img decoding="async" src="assets/logos/cisco.png" alt="cisco"></span><span class="btile"><img decoding="async" src="assets/logos/microsoft.png" alt="microsoft"></span></div>
+   <a href="#contact" class="btn2 btn2-dark">Enquire about security <span class="ar">→</span></a>
+  </div>
+ </div>
+</section>
+<section class="solb" id="video">
+ <div class="wrap solb-in">
+  <figure class="fig reveal"><div class="ph"><img data-speed="auto" decoding="async" src="assets/photos/video.jpg" alt="Video Conferencing"></div><figcaption class="mono">Fig. 03 — Video Conferencing</figcaption></figure>
+  <div class="solb-txt reveal">
+   <span class="mono">03 / 07</span>
+   <h2 class="h2x">Video Conferencing</h2>
+   <p class="lead3">Meeting spaces where every voice and face comes through clearly.</p>
+   <span class="mono sub">What’s included</span>
+   <ul class="ticks"><li>Room &amp; huddle conferencing systems</li><li>PTZ &amp; USB conference cameras</li><li>Speakerphones &amp; ceiling microphones</li><li>Interactive flat panels &amp; displays</li><li>Video bars for small rooms</li><li>Boardroom &amp; auditorium AV integration</li></ul>
+   <span class="mono sub">Brands we work with</span>
+   <div class="brands"><span class="btile"><img decoding="async" src="assets/logos/poly.png" alt="poly"></span><span class="btile"><img decoding="async" src="assets/logos/yealink.png" alt="yealink"></span><span class="btile"><img decoding="async" src="assets/logos/zoom.png" alt="zoom"></span><span class="btile"><img decoding="async" src="assets/logos/crestron.png" alt="crestron"></span><span class="btile"><img decoding="async" src="assets/logos/sennheiser.png" alt="sennheiser"></span><span class="btile"><img decoding="async" src="assets/logos/qsc.png" alt="qsc"></span></div>
+   <a href="#contact" class="btn2 btn2-dark">Enquire about conferencing <span class="ar">→</span></a>
+  </div>
+ </div>
+</section>
+<section class="solb flip" id="analytics">
+ <div class="wrap solb-in">
+  <figure class="fig reveal"><div class="ph"><img data-speed="auto" decoding="async" src="assets/photos/cctv.jpg" alt="AI &amp; Video Analytics"></div><figcaption class="mono">Fig. 04 — AI &amp; Video Analytics</figcaption></figure>
+  <div class="solb-txt reveal">
+   <span class="mono">04 / 07</span>
+   <h2 class="h2x">AI &amp; Video Analytics</h2>
+   <p class="lead3">Surveillance that does more than record — it detects, counts and alerts.</p>
+   <span class="mono sub">What’s included</span>
+   <ul class="ticks"><li>IP cameras &amp; NVRs</li><li>Video management software (VMS)</li><li>Face recognition &amp; attendance</li><li>ANPR — number-plate recognition</li><li>People counting &amp; crowd analytics</li><li>Intrusion &amp; perimeter alerts</li></ul>
+   <span class="mono sub">Brands we work with</span>
+   <div class="brands"><span class="btile"><img decoding="async" src="assets/logos/hikvision.png" alt="hikvision"></span><span class="btile"><img decoding="async" src="assets/logos/techgentia.png" alt="techgentia"></span></div>
+   <a href="#contact" class="btn2 btn2-dark">Enquire about analytics <span class="ar">→</span></a>
+  </div>
+ </div>
+</section>
+<section class="solb" id="storage">
+ <div class="wrap solb-in">
+  <figure class="fig reveal"><div class="ph"><img data-speed="auto" decoding="async" src="assets/photos/storage.jpg" alt="Data Storage &amp; Servers"></div><figcaption class="mono">Fig. 05 — Data Storage &amp; Servers</figcaption></figure>
+  <div class="solb-txt reveal">
+   <span class="mono">05 / 07</span>
+   <h2 class="h2x">Data Storage &amp; Servers</h2>
+   <p class="lead3">Compute and storage sized for today, ready for tomorrow.</p>
+   <span class="mono sub">What’s included</span>
+   <ul class="ticks"><li>Rack &amp; tower servers</li><li>NAS &amp; SAN storage</li><li>Backup &amp; disaster recovery</li><li>Virtualisation &amp; HCI</li><li>Data centre build-out</li><li>Storage health checks</li></ul>
+   <span class="mono sub">Brands we work with</span>
+   <div class="brands"><span class="btile"><img decoding="async" src="assets/logos/dell.png" alt="dell"></span><span class="btile"><img decoding="async" src="assets/logos/hp.png" alt="hp"></span></div>
+   <a href="#contact" class="btn2 btn2-dark">Enquire about storage <span class="ar">→</span></a>
+  </div>
+ </div>
+</section>
+<section class="solb flip" id="management">
+ <div class="wrap solb-in">
+  <figure class="fig reveal"><div class="ph"><img data-speed="auto" decoding="async" src="assets/photos/dashboard.jpg" alt="Enterprise Management"></div><figcaption class="mono">Fig. 06 — Enterprise Management</figcaption></figure>
+  <div class="solb-txt reveal">
+   <span class="mono">06 / 07</span>
+   <h2 class="h2x">Enterprise Management</h2>
+   <p class="lead3">Complete visibility and control over your IT estate.</p>
+   <span class="mono sub">What’s included</span>
+   <ul class="ticks"><li>Network monitoring systems (NMS)</li><li>IT asset &amp; inventory management</li><li>Helpdesk &amp; ticketing</li><li>Centralised log management</li><li>Patch &amp; device management</li><li>Dashboards &amp; reporting</li></ul>
+   <span class="mono sub">Brands we work with</span>
+   <div class="brands"><span class="btile"><img decoding="async" src="assets/logos/microsoft.png" alt="microsoft"></span><span class="btile"><img decoding="async" src="assets/logos/cisco.png" alt="cisco"></span></div>
+   <a href="#contact" class="btn2 btn2-dark">Enquire about IT management <span class="ar">→</span></a>
+  </div>
+ </div>
+</section>
+<section class="solb" id="hardware">
+ <div class="wrap solb-in">
+  <figure class="fig reveal"><div class="ph"><img data-speed="auto" decoding="async" src="assets/photos/hardware.jpg" alt="IT Hardware"></div><figcaption class="mono">Fig. 07 — IT Hardware</figcaption></figure>
+  <div class="solb-txt reveal">
+   <span class="mono">07 / 07</span>
+   <h2 class="h2x">IT Hardware</h2>
+   <p class="lead3">Reliable devices for every desk, from a single supplier.</p>
+   <span class="mono sub">What’s included</span>
+   <ul class="ticks"><li>Desktops &amp; all-in-ones</li><li>Laptops &amp; workstations</li><li>Printers &amp; multifunction devices</li><li>Monitors &amp; peripherals</li><li>UPS &amp; power backup</li><li>Bulk &amp; tender supply</li></ul>
+   <span class="mono sub">Brands we work with</span>
+   <div class="brands"><span class="btile"><img decoding="async" src="assets/logos/dell.png" alt="dell"></span><span class="btile"><img decoding="async" src="assets/logos/hp.png" alt="hp"></span><span class="btile"><img decoding="async" src="assets/logos/acer.png" alt="acer"></span><span class="btile"><img decoding="async" src="assets/logos/lg.png" alt="lg"></span><span class="btile"><img decoding="async" src="assets/logos/samsung.png" alt="samsung"></span><span class="btile"><img decoding="async" src="assets/logos/epson.png" alt="epson"></span><span class="btile"><img decoding="async" src="assets/logos/canon.png" alt="canon"></span><span class="btile"><img decoding="async" src="assets/logos/benq.png" alt="benq"></span></div>
+   <a href="#contact" class="btn2 btn2-dark">Enquire about hardware <span class="ar">→</span></a>
+  </div>
+ </div>
+</section>
+</div>
+<div class="chap" id="about">
+<section class="seqs" data-scene="office" data-len="3400" data-mlen="2400" aria-label="About Aoinexa">
+ <div class="seq-grid" aria-hidden="true"></div>
+ <canvas class="seq-cv" aria-hidden="true"></canvas>
+ <div class="seq-fade" aria-hidden="true"></div>
+ <div class="seq-hud mono" aria-hidden="true"><span>AX-300 &middot; OFFICE NETWORK PLAN</span><span>FRAME <b class="seq-n">000</b> / 240</span></div>
+ <div class="wrap seq-intro">
+  <span class="mono seq-kick">About us</span>
+  <h2 class="big seq-big">We make technology <span>work for you.</span></h2>
+  <p class="lead2">An IT system integrator built around outcomes — headquartered in Rohtak, Haryana, and accountable from first survey to long-term support.</p>
+ </div>
+ <div class="wrap seq-caps">
+  <div class="seq-cap"><span class="seq-k mono">01 / Who we are</span><h3 class="seq-h">An IT system integrator since 2019.</h3><p>Based in Rohtak, Haryana, serving government bodies, institutions and businesses.</p></div>
+  <div class="seq-cap"><span class="seq-k mono">02 / Plan first</span><h3 class="seq-h">We understand the site before we build.</h3><p>Every project starts with the site, the users and the budget.</p></div>
+  <div class="seq-cap"><span class="seq-k mono">03 / One partner</span><h3 class="seq-h">Consulting, supply, installation and support.</h3><p>One accountable team, so you never have to juggle vendors.</p></div>
+  <div class="seq-cap"><span class="seq-k mono">04 / Hand-over</span><h3 class="seq-h">Documented, tested and supported.</h3><p>Every system is handed over with documentation and a single point of contact.</p></div>
+ </div>
+ <div class="seq-prog" aria-hidden="true"><i></i></div>
+</section>
+<section class="intro">
+ <div class="wrap">
+  <span class="mono reveal">Who we are</span>
+  <p class="statement reveal">Aoinexa Technologies Pvt Ltd helps organisations <span>plan, buy and run</span> the technology behind their work — bringing together networking, cybersecurity, video collaboration, AI-driven surveillance, storage and IT hardware from leading manufacturers.</p>
+  <div class="two reveal">
+   <p>We stay accountable for making it all work together. Our team handles consulting, supply, installation and long-term support, so our customers deal with one partner instead of many vendors.</p>
+   <p>Every project starts with understanding the site, the users and the budget — and ends with documented, tested systems and a single point of contact for whatever comes next.</p>
+  </div>
+  <div class="facts reveal">
+   <div><strong>2019</strong><span>Year incorporated</span></div>
+   <div><strong>07</strong><span>Solution areas</span></div>
+   <div><strong>30+</strong><span>Technology brands</span></div>
+   <div><strong>01</strong><span>Point of contact, start to finish</span></div>
+  </div>
+ </div>
+</section>
 <section class="why">
- <img class="why-bg" data-speed="auto" src="assets/photos/hero-datacenter.jpg" alt="" loading="lazy">
+ <img decoding="async" class="why-bg" src="assets/photos/hero-datacenter.jpg" alt="">
  <div class="why-shade"></div>
- <div class="wrap why-in">
-  <div class="reveal">
-   <span class="mono" style="color:#A1A1AA">Why Aoinexa</span>
-   <h2 class="h2x" style="color:#fff">One partner. Every layer. <span style="color:var(--accent)">No hand-offs.</span></h2>
-   <p class="why-lead">Most IT problems start in the gaps between vendors. We close them by owning the whole job — the design, the products, the installation and the support.</p>
-   <a href="about.html" class="btn2 btn2-light">More about us</a>
-  </div>
-  <div class="why-grid">
-   <div class="why-item reveal"><span class="mono">01</span><h3>Single point of accountability</h3><p>One team and one contact for design, supply, installation and support.</p></div>
-   <div class="why-item reveal"><span class="mono">02</span><h3>Genuine OEM products</h3><p>Sourced through authorised channels with full manufacturer warranty.</p></div>
-   <div class="why-item reveal"><span class="mono">03</span><h3>Government-ready</h3><p>Experienced with compliant procurement, documentation and secure installations.</p></div>
-   <div class="why-item reveal"><span class="mono">04</span><h3>Support after go-live</h3><p>AMC, warranty handling and quick response when something needs attention.</p></div>
+ <div class="wrap mv">
+  <div class="reveal"><span class="mono" style="color:var(--accent)">Our mission</span><p class="mv-t">To give every organisation dependable, secure IT — designed right, delivered on time and supported for the long run.</p></div>
+  <div class="reveal"><span class="mono" style="color:var(--accent)">Our vision</span><p class="mv-t">To be the most trusted technology partner for enterprises and the public sector in India.</p></div>
+ </div>
+</section>
+<section class="serve">
+ <div class="wrap">
+  <div class="sec-head reveal" style="padding:0"><div><span class="mono">The promises we keep</span><h2 class="h2x">What we stand for.</h2></div><p>Four commitments that shape every quote, installation and support call.</p></div>
+  <div class="values">
+   <div class="val reveal"><span class="mono">01</span><h3>Genuine, always</h3><p>Only authorised OEM products with full manufacturer warranty.</p></div>
+   <div class="val reveal"><span class="mono">02</span><h3>On time</h3><p>Clear plans and timelines that we commit to and track.</p></div>
+   <div class="val reveal"><span class="mono">03</span><h3>Transparent</h3><p>Itemised quotes and honest advice — no surprises.</p></div>
+   <div class="val reveal"><span class="mono">04</span><h3>Here after go-live</h3><p>Responsive support, AMC and warranty handling.</p></div>
   </div>
  </div>
 </section>
-
 <section class="serve">
  <div class="wrap">
   <div class="sec-head reveal" style="padding:0">
@@ -157,33 +278,80 @@
    <p>From a single office to multi-site campuses, we right-size the solution to the organisation.</p>
   </div>
   <div class="serve-grid">
-   <div class="serve-card reveal"><div class="ph"><img data-speed="auto" src="assets/photos/security.jpg" alt="Secure government IT" loading="lazy"></div><div class="serve-body"><span class="mono">01 · Public sector</span><h3>Government &amp; public sector</h3><p>Compliant procurement, secure installations and complete documentation.</p></div></div>
-   <div class="serve-card reveal"><div class="ph"><img data-speed="auto" src="assets/photos/network.jpg" alt="Enterprise network" loading="lazy"></div><div class="serve-body"><span class="mono">02 · Enterprise</span><h3>Enterprises</h3><p>Scalable IT across offices, campuses and data centres, managed as one.</p></div></div>
-   <div class="serve-card reveal"><div class="ph"><img data-speed="auto" src="assets/photos/hardware.jpg" alt="Office IT hardware" loading="lazy"></div><div class="serve-body"><span class="mono">03 · SMB</span><h3>Growing businesses</h3><p>Right-sized IT that’s easy to manage today and ready to grow tomorrow.</p></div></div>
+   <div class="serve-card reveal"><div class="ph"><img data-speed="auto" decoding="async" src="assets/photos/security.jpg" alt="Secure government IT"></div><div class="serve-body"><span class="mono">01 · Public sector</span><h3>Government &amp; public sector</h3><p>Compliant procurement, secure installations and complete documentation.</p></div></div>
+   <div class="serve-card reveal"><div class="ph"><img data-speed="auto" decoding="async" src="assets/photos/network.jpg" alt="Enterprise network"></div><div class="serve-body"><span class="mono">02 · Enterprise</span><h3>Enterprises</h3><p>Scalable IT across offices, campuses and data centres, managed as one.</p></div></div>
+   <div class="serve-card reveal"><div class="ph"><img data-speed="auto" decoding="async" src="assets/photos/hardware.jpg" alt="Office IT hardware"></div><div class="serve-body"><span class="mono">03 · SMB</span><h3>Growing businesses</h3><p>Right-sized IT that’s easy to manage today and ready to grow tomorrow.</p></div></div>
   </div>
  </div>
 </section>
-
+<section class="serve">
+ <div class="wrap details">
+  <div class="reveal"><span class="mono">Company details</span><h2 class="h2x">Registered, compliant and on record.</h2><p class="muted">Aoinexa Technologies Private Limited was incorporated in 2019 (formerly Mank Trading Private Limited) and is registered under GST in Haryana.</p></div>
+  <div class="tblock reveal">
+   <div class="tb-title">Aoinexa Technologies Private Limited</div>
+   <div class="tb-row"><span class="mono">Incorporated</span><span>2019 · Rohtak, Haryana</span></div>
+   <div class="tb-row"><span class="mono">CIN</span><span>U62090HR2019PTC080064</span></div>
+   <div class="tb-row"><span class="mono">GSTIN</span><span>06AAMCM6402F1ZM</span></div>
+   <div class="tb-row"><span class="mono">Office</span><span>Shop No. 6, Delhi Road, Medical Mor, Sanjay Colony, Rohtak, Haryana 124001</span></div>
+   <div class="tb-row"><span class="mono">Regd. office</span><span>H.No. 439/34, Janta Colony, Near Jhajjar Chungi, Rohtak, Haryana 124001</span></div>
+   <div class="tb-row"><span class="mono">Registrations</span><span>Certificate of Incorporation (Ministry of Corporate Affairs) · GST Registration (Government of India)</span></div>
+  </div>
+ </div>
+</section>
 <section class="partners2 alt" id="growth-partners">
  <div class="wrap sec-head reveal">
   <div><span class="mono">Organisations we’ve grown with</span><h2 class="h2x">Growth partners</h2></div>
   <p>Trusted by government departments, PSUs and institutions across India.</p>
  </div>
- <div class="rows"><div class="row"><div class="track" style="animation-duration:44s"><span class="tile"><img src="assets/partners/aiims.png" alt="aiims"></span><span class="tile"><img src="assets/partners/bsf.png" alt="bsf"></span><span class="tile"><img src="assets/partners/census.png" alt="census"></span><span class="tile"><img src="assets/partners/cisf.png" alt="cisf"></span><span class="tile"><img src="assets/partners/cpri.png" alt="cpri"></span><span class="tile"><img src="assets/partners/epfo.png" alt="epfo"></span><span class="tile"><img src="assets/partners/fssai.png" alt="fssai"></span><span class="tile"><img src="assets/partners/icmr.png" alt="icmr"></span><span class="tile" aria-hidden="true"><img src="assets/partners/aiims.png" alt=""></span><span class="tile" aria-hidden="true"><img src="assets/partners/bsf.png" alt=""></span><span class="tile" aria-hidden="true"><img src="assets/partners/census.png" alt=""></span><span class="tile" aria-hidden="true"><img src="assets/partners/cisf.png" alt=""></span><span class="tile" aria-hidden="true"><img src="assets/partners/cpri.png" alt=""></span><span class="tile" aria-hidden="true"><img src="assets/partners/epfo.png" alt=""></span><span class="tile" aria-hidden="true"><img src="assets/partners/fssai.png" alt=""></span><span class="tile" aria-hidden="true"><img src="assets/partners/icmr.png" alt=""></span></div></div><div class="row"><div class="track rev" style="animation-duration:52s"><span class="tile"><img src="assets/partners/indianarmy.png" alt="indianarmy"></span><span class="tile"><img src="assets/partners/indianpost.png" alt="indianpost"></span><span class="tile"><img src="assets/partners/nalco.png" alt="nalco"></span><span class="tile"><img src="assets/partners/nic.png" alt="nic"></span><span class="tile"><img src="assets/partners/nixi.png" alt="nixi"></span><span class="tile"><img src="assets/partners/northernrailway.png" alt="northernrailway"></span><span class="tile"><img src="assets/partners/remc.png" alt="remc"></span><span class="tile"><img src="assets/partners/uppolice.png" alt="uppolice"></span><span class="tile" aria-hidden="true"><img src="assets/partners/indianarmy.png" alt=""></span><span class="tile" aria-hidden="true"><img src="assets/partners/indianpost.png" alt=""></span><span class="tile" aria-hidden="true"><img src="assets/partners/nalco.png" alt=""></span><span class="tile" aria-hidden="true"><img src="assets/partners/nic.png" alt=""></span><span class="tile" aria-hidden="true"><img src="assets/partners/nixi.png" alt=""></span><span class="tile" aria-hidden="true"><img src="assets/partners/northernrailway.png" alt=""></span><span class="tile" aria-hidden="true"><img src="assets/partners/remc.png" alt=""></span><span class="tile" aria-hidden="true"><img src="assets/partners/uppolice.png" alt=""></span></div></div></div>
+ <div class="rows"><div class="row"><div class="track" style="animation-duration:44s"><span class="tile"><img decoding="async" src="assets/partners/aiims.png" alt="aiims"></span><span class="tile"><img decoding="async" src="assets/partners/bsf.png" alt="bsf"></span><span class="tile"><img decoding="async" src="assets/partners/census.png" alt="census"></span><span class="tile"><img decoding="async" src="assets/partners/cisf.png" alt="cisf"></span><span class="tile"><img decoding="async" src="assets/partners/cpri.png" alt="cpri"></span><span class="tile"><img decoding="async" src="assets/partners/epfo.png" alt="epfo"></span><span class="tile"><img decoding="async" src="assets/partners/fssai.png" alt="fssai"></span><span class="tile"><img decoding="async" src="assets/partners/icmr.png" alt="icmr"></span><span class="tile" aria-hidden="true"><img decoding="async" src="assets/partners/aiims.png" alt=""></span><span class="tile" aria-hidden="true"><img decoding="async" src="assets/partners/bsf.png" alt=""></span><span class="tile" aria-hidden="true"><img decoding="async" src="assets/partners/census.png" alt=""></span><span class="tile" aria-hidden="true"><img decoding="async" src="assets/partners/cisf.png" alt=""></span><span class="tile" aria-hidden="true"><img decoding="async" src="assets/partners/cpri.png" alt=""></span><span class="tile" aria-hidden="true"><img decoding="async" src="assets/partners/epfo.png" alt=""></span><span class="tile" aria-hidden="true"><img decoding="async" src="assets/partners/fssai.png" alt=""></span><span class="tile" aria-hidden="true"><img decoding="async" src="assets/partners/icmr.png" alt=""></span></div></div><div class="row"><div class="track rev" style="animation-duration:52s"><span class="tile"><img decoding="async" src="assets/partners/indianarmy.png" alt="indianarmy"></span><span class="tile"><img decoding="async" src="assets/partners/indianpost.png" alt="indianpost"></span><span class="tile"><img decoding="async" src="assets/partners/nalco.png" alt="nalco"></span><span class="tile"><img decoding="async" src="assets/partners/nic.png" alt="nic"></span><span class="tile"><img decoding="async" src="assets/partners/nixi.png" alt="nixi"></span><span class="tile"><img decoding="async" src="assets/partners/northernrailway.png" alt="northernrailway"></span><span class="tile"><img decoding="async" src="assets/partners/remc.png" alt="remc"></span><span class="tile"><img decoding="async" src="assets/partners/uppolice.png" alt="uppolice"></span><span class="tile" aria-hidden="true"><img decoding="async" src="assets/partners/indianarmy.png" alt=""></span><span class="tile" aria-hidden="true"><img decoding="async" src="assets/partners/indianpost.png" alt=""></span><span class="tile" aria-hidden="true"><img decoding="async" src="assets/partners/nalco.png" alt=""></span><span class="tile" aria-hidden="true"><img decoding="async" src="assets/partners/nic.png" alt=""></span><span class="tile" aria-hidden="true"><img decoding="async" src="assets/partners/nixi.png" alt=""></span><span class="tile" aria-hidden="true"><img decoding="async" src="assets/partners/northernrailway.png" alt=""></span><span class="tile" aria-hidden="true"><img decoding="async" src="assets/partners/remc.png" alt=""></span><span class="tile" aria-hidden="true"><img decoding="async" src="assets/partners/uppolice.png" alt=""></span></div></div></div>
 </section>
-
-<section class="cta2">
- <div class="wrap cta2-in reveal">
-  <div><span class="mono">Start a project</span><h2 class="h2x">Have a project in mind?</h2><p>Tell us what you need. We’ll come back with clear next steps and a transparent quote.</p></div>
-  <div class="ctas"><a href="contact.html" class="btn2 btn2-dark">Start a conversation</a><a href="mailto:aoinexa@gmail.com" class="btn2 btn2-soft">aoinexa@gmail.com</a></div>
+</div>
+<div class="chap" id="contact">
+<section class="serve chead">
+ <div class="wrap">
+  <span class="mono">Contact</span>
+  <h2 class="h2x">Let’s talk about your <span>next project.</span></h2>
+  <p class="lead2">Share a few details and our team will get back to you with next steps and a transparent quote.</p>
  </div>
 </section>
-
+<section class="contact">
+ <div class="wrap contact-in">
+  <div class="cinfo reveal">
+   <div class="ci"><span class="mono">Email</span><a href="mailto:aoinexa@gmail.com">aoinexa@gmail.com</a></div>
+   <div class="ci"><span class="mono">Office</span><p>Shop No. 6, Delhi Road, Medical Mor,<br>Sanjay Colony, Rohtak, Haryana 124001</p></div>
+   <div class="ci"><span class="mono">Hours</span><p>Mon–Sat · 10:00 AM – 6:00 PM</p></div>
+   <div class="map"><iframe title="Map: Medical Mor, Delhi Road, Rohtak" src="https://www.google.com/maps?q=Medical+Mor,+Delhi+Road,+Rohtak,+Haryana+124001&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+   <a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=Medical+Mor,+Delhi+Road,+Rohtak,+Haryana+124001" target="_blank" rel="noopener">Open in Google Maps <span class="ar">↗</span></a>
+  </div>
+  <div class="fcard reveal">
+   <div id="ao-form">
+    <span class="mono">Request a quote</span>
+    <h2 class="h2x" style="font-size:34px">Tell us what you need.</h2>
+    <form id="ao-enquiry" class="form" novalidate>
+     <label>Full name<input type="text" name="name" required autocomplete="name"></label>
+     <label>Company / organisation<input type="text" name="company" autocomplete="organization"></label>
+     <label>Email<input type="email" name="email" required autocomplete="email"></label>
+     <label>Phone<input type="tel" name="phone" autocomplete="tel"></label>
+     <label class="full">Solution area<select name="solution"><option>Network Infrastructure</option><option>Cybersecurity</option><option>Video Conferencing</option><option>AI &amp; Video Analytics</option><option>Data Storage &amp; Servers</option><option>Enterprise Management</option><option>IT Hardware</option><option>Not sure yet</option></select></label>
+     <label class="full">Tell us about your requirement<textarea name="requirement" rows="5"></textarea></label>
+     <div class="full fbar"><p class="muted small">Sending opens your email app with the details filled in.</p><button type="submit" class="btn2 btn2-dark">Send enquiry <span class="ar">→</span></button></div>
+    </form>
+   </div>
+   <div id="ao-sent" hidden>
+    <span class="mono">Enquiry ready</span>
+    <h2 class="h2x" style="font-size:34px">Thank you!</h2>
+    <p class="muted">Your email app should have opened with your enquiry. Press send there and our team will get back to you.</p>
+    <button type="button" id="ao-reset" class="btn2 btn2-soft">Send another enquiry</button>
+   </div>
+  </div>
+ </div>
+</section>
+</div>
 <footer class="foot">
  <div class="wrap foot-grid">
-  <div><a href="index.html" class="logo" style="color:#fff">aoinexa<i></i></a><p>Aoinexa Technologies Pvt Ltd<br>Shop No. 6, Delhi Road, Medical Mor,<br>Sanjay Colony, Rohtak, Haryana 124001</p></div>
-  <div><h4>Solutions</h4><a href="solutions.html#network">Network Infrastructure</a><a href="solutions.html#security">Cybersecurity</a><a href="solutions.html#video">Video Conferencing</a><a href="solutions.html#analytics">AI &amp; Video Analytics</a><a href="solutions.html#storage">Data Storage &amp; Servers</a></div>
-  <div><h4>Company</h4><a href="about.html">About us</a><a href="index.html#technology-partners">Technology partners</a><a href="index.html#growth-partners">Growth partners</a><a href="contact.html">Contact</a></div>
+  <div><a href="#home" class="logo" style="color:#fff">aoinexa<i></i></a><p>Aoinexa Technologies Pvt Ltd<br>Shop No. 6, Delhi Road, Medical Mor,<br>Sanjay Colony, Rohtak, Haryana 124001</p></div>
+  <div><h4>Solutions</h4><a href="#network">Network Infrastructure</a><a href="#security">Cybersecurity</a><a href="#video">Video Conferencing</a><a href="#analytics">AI &amp; Video Analytics</a><a href="#storage">Data Storage &amp; Servers</a></div>
+  <div><h4>Company</h4><a href="#about">About us</a><a href="#technology-partners">Technology partners</a><a href="#growth-partners">Growth partners</a><a href="#contact">Contact</a></div>
   <div><h4>Reach us</h4><a href="mailto:aoinexa@gmail.com">aoinexa@gmail.com</a><p>Mon–Sat · 10:00 AM – 6:00 PM</p></div>
  </div>
  <div class="wrap legal">© 2026 Aoinexa Technologies Private Limited (formerly Mank Trading Private Limited) · CIN U62090HR2019PTC080064 · GSTIN 06AAMCM6402F1ZM</div>

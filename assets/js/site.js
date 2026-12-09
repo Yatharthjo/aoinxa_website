@@ -8,6 +8,9 @@
     var open = hdr.classList.toggle('open');
     btn.setAttribute('aria-expanded', open ? 'true' : 'false');
   });
+  $$('#menu a').forEach(function (a) { a.addEventListener('click', function () {
+    hdr.classList.remove('open'); if (btn) btn.setAttribute('aria-expanded', 'false');
+  }); });
   function headerState(y) { hdr.classList.toggle('scrolled', y > 10); }
   window.addEventListener('scroll', function () { headerState(scrollY); }, { passive: true });
 
@@ -67,57 +70,62 @@
   }
 
   // =====================================================================
-  // HOMEPAGE HERO — pinned; scrolling scrubs an image sequence like video
+  // CHAPTER SCENES — full-screen line drawings, redrawn live for every scroll position
   // =====================================================================
-  var hero = document.querySelector('.seqhero');
-  if (hero) {
-    var stage = hero.querySelector('.seq-stage'), cv = hero.querySelector('.seq-cv'), ctx = cv.getContext('2d');
-    var N = +stage.getAttribute('data-frames'), imgs = [], hud = hero.querySelector('.seq-n');
-    var seq = { f: 0 }, shown = -1;
-    var src = function (i) { return 'assets/seq/f' + ('00' + i).slice(-3) + '.webp'; };
+  var wide = window.matchMedia('(min-width: 961px)').matches;
+  var SLOTS = {
+    switch: [[0.09, 0.31], [0.31, 0.54], [0.54, 0.77], [0.77, 1]],
+    office: [[0.09, 0.31], [0.31, 0.51], [0.51, 0.73], [0.73, 1]],
+    rack: [0, 1, 2, 3, 4, 5, 6].map(function (n) { return [0.08 + n * 0.115, 0.08 + (n + 1) * 0.115]; })
+  };
+  if (window.AxScenes) $$('.seqs').forEach(function (sec, idx) {
+    var name = sec.getAttribute('data-scene'), scene = AxScenes[name];
+    var cv = sec.querySelector('.seq-cv'), g = cv.getContext('2d'), r = new AxScenes.Renderer(g);
+    var hud = sec.querySelector('.seq-n'), st = { t: 0 }, dirty = true, W = 0, H = 0, dpr = 1, live = idx === 0;
     var fit = function () {
-      var r = cv.getBoundingClientRect(), d = Math.min(window.devicePixelRatio || 1, 2);
-      cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d); shown = -1; draw();
+      dpr = Math.min(window.devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight;
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); dirty = true;
     };
-    var draw = function () {
-      var i = Math.round(seq.f), j = i;
-      while (j > 0 && !(imgs[j] && imgs[j].complete && imgs[j].naturalWidth)) j--;      // nearest loaded frame
-      var im = imgs[j]; if (!im || !im.naturalWidth || j === shown) return;
-      var s = Math.min(cv.width / im.naturalWidth, cv.height / im.naturalHeight);
-      var w = im.naturalWidth * s, h = im.naturalHeight * s;
-      ctx.clearRect(0, 0, cv.width, cv.height);
-      ctx.drawImage(im, (cv.width - w) / 2, (cv.height - h) / 2, w, h);
-      shown = j; if (hud) hud.textContent = ('00' + j).slice(-3);
-      if (!hero.classList.contains('seq-ready')) hero.classList.add('seq-ready');
+    var render = function () {
+      if (!dirty || !live || !W) return; dirty = false;
+      g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height);
+      var rc = W > 960 ? [W * 0.3, 0, W * 0.7, H * 0.95] : [0, H * 0.06, W, H * (name === 'office' ? 0.5 : 0.52)];
+      var sc = Math.min(rc[2] / 1200, rc[3] / 900);
+      g.setTransform(dpr * sc, 0, 0, dpr * sc, dpr * (rc[0] + (rc[2] - 1200 * sc) / 2), dpr * (rc[1] + (rc[3] - 900 * sc) / 2));
+      g.lineJoin = 'round'; g.lineCap = 'round';
+      scene(r, st.t);
+      if (hud) hud.textContent = ('00' + Math.round(st.t * 240)).slice(-3);
     };
-    // frame 0 first, then every frame in the background
-    imgs[0] = new Image(); imgs[0].onload = function () { fit(); }; imgs[0].src = src(0);
-    for (var i = 1; i < N; i++) { imgs[i] = new Image(); imgs[i].decoding = 'async'; imgs[i].onload = draw; imgs[i].src = src(i); }
-    window.addEventListener('resize', fit);
+    fit(); render();
+    window.addEventListener('resize', function () { fit(); });
+    gsap.ticker.add(render);
 
-    var wide = window.matchMedia('(min-width: 961px)').matches;
-    var caps = $$('.seq-cap', hero);
-    // entrance
-    gsap.from(stage, { opacity: 0, x: 60, duration: 1.4, ease: 'power3.out', delay: 0.1 });
-    gsap.from('.seqhero .hero2-foot', { opacity: 0, y: 30, duration: 1, ease: 'power3.out', delay: 0.5 });
-    if (wide) {
-      var tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: {
-        trigger: hero, start: 'top 96px', end: '+=' + (N * 32), pin: true, scrub: 0.5, anticipatePin: 1 } });
-      tl.to(seq, { f: N - 1, duration: 1, onUpdate: draw }, 0)
-        .to(hero.querySelector('.seq-prog i'), { scaleX: 1, duration: 1 }, 0)
-        .to('.seqhero .hero2-in', { opacity: 0, y: -60, duration: 0.08 }, 0.02);
-      var slots = [[0.1, 0.3], [0.32, 0.53], [0.55, 0.76], [0.78, 1]];
-      caps.forEach(function (c, k) {
-        var s = slots[k];
-        tl.fromTo(c, { autoAlpha: 0, y: 50 }, { autoAlpha: 1, y: 0, duration: 0.05 }, s[0]);
-        if (k < caps.length - 1) tl.to(c, { autoAlpha: 0, y: -50, duration: 0.05 }, s[1] - 0.05);
-      });
-    } else {
-      gsap.to(seq, { f: N - 1, ease: 'none', onUpdate: draw,
-        scrollTrigger: { trigger: stage, start: 'top 75%', end: 'bottom 15%', scrub: 0.4 } });
-      caps.forEach(function (c) { gsap.from(c, { opacity: 0, y: 40, ease: 'none', scrollTrigger: S(c, 'top 95%', 'top 70%') }); });
-    }
-  }
+    var len = +sec.getAttribute(wide ? 'data-len' : 'data-mlen');
+    var tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: {
+      trigger: sec, start: wide ? 'top 96px' : 'top 76px', end: '+=' + len, pin: true, scrub: wide ? 0.6 : 0.4, anticipatePin: 1 } });
+    tl.to(st, { t: 1, duration: 1, onUpdate: function () { dirty = true; } }, 0)
+      .to(sec.querySelector('.seq-prog i'), { scaleX: 1, duration: 1 }, 0)
+      .to(sec.querySelector('.seq-intro'), { autoAlpha: 0, y: -60, duration: 0.06 }, 0.02);
+    var caps = $$('.seq-cap', sec), slots = SLOTS[name];
+    caps.forEach(function (c, k) {
+      var s = slots[k];
+      tl.fromTo(c, { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 0.03 }, Math.max(0.07, s[0] - 0.01));
+      if (k < caps.length - 1) tl.to(c, { autoAlpha: 0, y: -40, duration: 0.03 }, s[1] - 0.02);
+    });
+    // only draw while the chapter is on screen (created after the pin, so it includes the pinned distance)
+    ScrollTrigger.create({ trigger: sec, start: 'top bottom', end: function () { return tl.scrollTrigger.end + sec.offsetHeight; },
+      onToggle: function (self) { live = self.isActive; dirty = true; } });
+    if (idx === 0) gsap.from(cv, { opacity: 0, x: 80, duration: 1.4, ease: 'power3.out', delay: 0.1 });
+  });
+
+  // ---- header: highlight the chapter on screen ----
+  var navLinks = $$('#menu > a, #menu .dd > a');
+  $$('.chap').forEach(function (ch) {
+    ScrollTrigger.create({ trigger: ch, start: 'top 50%', end: 'bottom 50%', onToggle: function (self) {
+      if (!self.isActive) return;
+      navLinks.forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + ch.id); });
+    } });
+  });
 
   // =====================================================================
   // HOMEPAGE — solution frames slide sideways while pinned
@@ -153,15 +161,17 @@
       } });
     });
     $$('.h2x, .big').forEach(function (el) {
-      if (el.closest('.hero2')) return;
-      var inPh = !!el.closest('.phero');
+      if (el.closest('.hero2') || el.closest('#home .seqs')) return;
+      var inPh = !!el.closest('.phero'), inSeq = el.closest('.seqs');
       SplitText.create(el, { type: 'lines', mask: 'lines', autoSplit: true, onSplit: function (self) {
+        if (inSeq) return gsap.from(self.lines, { yPercent: 110, duration: 1.1, stagger: 0.12, ease: 'power4.out',
+          scrollTrigger: { trigger: inSeq, start: 'top 75%', toggleActions: 'play none none reverse' } });
         return inPh
           ? gsap.from(self.lines, { yPercent: 110, duration: 1.1, stagger: 0.12, ease: 'power4.out', delay: 0.1 })
           : gsap.from(self.lines, { yPercent: 110, stagger: 0.15, ease: 'none', scrollTrigger: S(el, 'top 95%', 'top 62%') });
       } });
     });
-    var big = document.querySelector('.hero2 .big');
+    var big = document.querySelector('#home .seqs .big');
     if (big) SplitText.create(big, { type: 'lines', mask: 'lines', autoSplit: true, onSplit: function (self) {
       return gsap.from(self.lines, { yPercent: 110, duration: 1.1, stagger: 0.12, ease: 'power4.out', delay: 0.15 });
     } });
@@ -222,4 +232,10 @@
   });
 
   window.addEventListener('load', function () { ScrollTrigger.refresh(); });
+  // photos further down load later and change the page height: re-measure the pinned chapters when they do
+  var rt = 0;
+  $$('img').forEach(function (img) {
+    if (img.complete) return;
+    img.addEventListener('load', function () { clearTimeout(rt); rt = setTimeout(function () { ScrollTrigger.refresh(); }, 200); });
+  });
 })();
