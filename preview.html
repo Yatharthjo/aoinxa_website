@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aoinexa Technologies — Enterprise IT infrastructure (design preview)</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%230F172A%22/%3E%3Ctext x=%2210%22 y=%2248%22 font-family=%22Arial Black,Arial%22 font-weight=%22900%22 font-size=%2246%22 fill=%22%23fff%22%3Ea%3C/text%3E%3Crect x=%2240%22 y=%2238%22 width=%2211%22 height=%2211%22 rx=%222%22 fill=%22%23EA580C%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0F172A;--text:#475569;--muted:#64748B;--line:#E2E8F0;--soft:#F8FAFC;--accent:#EA580C;--accent-soft:#FFF4EC}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.h{font-family:'Inter Tight',Inter,sans-serif;letter-spacing:-.03em;color:var(--ink)}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.88);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:24px}
+.logo{font-family:'Inter Tight',sans-serif;font-weight:700;font-size:24px;letter-spacing:-.04em}
+.logo i{display:inline-block;width:.24em;height:.24em;margin-left:.05em;border-radius:.04em;background:var(--accent)}
+nav{display:flex;gap:36px;font-size:15px;font-weight:500;color:var(--text)}
+nav a:hover,nav a.on{color:var(--ink)}
+nav a.on{box-shadow:inset 0 -2px 0 var(--accent);padding-bottom:4px}
+.btn{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 22px;border-radius:8px;font-weight:600;font-size:15px;border:1px solid var(--ink);transition:background .25s,color .25s,border-color .25s,transform .25s}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-dark:hover{background:var(--accent);border-color:var(--accent)}
+.btn-line{background:#fff;color:var(--ink);border-color:#CBD5E1}
+.btn-line:hover{border-color:var(--ink)}
+.btn-sm{height:40px;padding:0 18px;font-size:14px}
+.btn .ar{transition:transform .25s}
+.btn:hover .ar,.more:hover .ar{transform:translateX(4px)}
+
+/* hero */
+.hero{padding:72px 0 64px;background:linear-gradient(180deg,#fff 0,#fff 60%,var(--soft) 100%)}
+.hero .wrap{display:grid;grid-template-columns:1.02fr 1fr;gap:64px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:#fff}
+.eyebrow b{width:7px;height:7px;background:var(--accent);border-radius:2px}
+h1{font-size:60px;line-height:1.04;font-weight:600;margin:24px 0 22px}
+h1 span{color:var(--accent)}
+.lead{font-size:18px;color:var(--text);max-width:540px;margin:0 0 34px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:0;margin-top:48px;border-top:1px solid var(--line);padding-top:24px}
+.stats div{padding-right:36px;margin-right:36px;border-right:1px solid var(--line)}
+.stats div:last-child{border:0;margin:0;padding:0}
+.stats strong{display:block;font-family:'Inter Tight',sans-serif;font-size:28px;font-weight:600;letter-spacing:-.03em}
+.stats span{font-size:13px;color:var(--muted)}
+
+/* blueprint panel */
+.panel{position:relative;border:1px solid var(--line);border-radius:16px;background:#fff radial-gradient(circle,#CBD5E1 1px,transparent 1.2px) 0 0/22px 22px;box-shadow:0 30px 60px -30px rgba(15,23,42,.18);padding:20px 20px 12px}
+.panel-top{display:flex;justify-content:space-between;align-items:center;font-size:11px}
+.live{display:inline-flex;align-items:center;gap:8px}
+.live i{width:7px;height:7px;border-radius:50%;background:#16A34A;box-shadow:0 0 0 0 rgba(22,163,74,.5);animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 8px rgba(22,163,74,0)}100%{box-shadow:0 0 0 0 rgba(22,163,74,0)}}
+.panel svg{width:100%;height:auto;display:block}
+.lbl{font:500 10.5px 'JetBrains Mono',monospace;letter-spacing:.08em;fill:#64748B}
+.ln{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.2s cubic-bezier(.6,0,.3,1) forwards}
+.node{opacity:0;animation:rise .7s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.led{animation:led 2.4s steps(1) infinite}
+@keyframes led{0%{fill:#16A34A}50%{fill:#CBD5E1}}
+
+/* partners */
+.partners{padding:36px 0 40px;background:var(--soft);border-bottom:1px solid var(--line)}
+.partners .mono{text-align:center;margin-bottom:22px}
+.row{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.track{display:flex;gap:56px;width:max-content;animation:mq 60s linear infinite}
+.row:hover .track{animation-play-state:paused}
+.track img{height:34px;width:auto;max-width:120px;object-fit:contain;filter:grayscale(1);opacity:.55;transition:filter .3s,opacity .3s;mix-blend-mode:multiply}
+.track img:hover{filter:none;opacity:1}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* solutions */
+.sol{padding:96px 0}
+.sol-head{display:flex;justify-content:space-between;align-items:end;gap:32px;margin-bottom:48px;flex-wrap:wrap}
+.sol-head h2{font-size:44px;line-height:1.08;font-weight:600;margin:14px 0 0;max-width:640px}
+.sol-head p{max-width:400px;color:var(--text);margin:0}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;padding:26px;background:#fff;transition:border-color .3s,box-shadow .3s,transform .3s}
+.card:hover{border-color:#94A3B8;box-shadow:0 18px 40px -20px rgba(15,23,42,.25);transform:translateY(-4px)}
+.card-top{display:flex;justify-content:space-between;align-items:start;margin-bottom:28px}
+.ico{width:48px;height:48px;border-radius:10px;background:var(--accent-soft);display:grid;place-items:center}
+.ico svg{width:26px;height:26px}
+.card h3{font-family:'Inter Tight',sans-serif;font-size:19px;font-weight:600;letter-spacing:-.02em;margin:0 0 8px}
+.card p{font-size:14.5px;color:var(--text);margin:0 0 22px;flex:1}
+.more{font-size:14px;font-weight:600;display:inline-flex;gap:8px;align-items:center}
+.more .ar{transition:transform .25s;color:var(--accent)}
+.card-cta{background:var(--ink);border-color:var(--ink);color:#fff}
+.card-cta h3{color:#fff;font-size:22px}
+.card-cta p{color:#CBD5E1}
+.card-cta .mono{color:#94A3B8}
+.card-cta:hover{border-color:var(--accent)}
+
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.note{background:#FFF7ED;border-bottom:1px solid #FED7AA;color:#9A3412;font-size:13px;text-align:center;padding:8px 16px}
+
+@media (max-width:960px){
+ .hero .wrap{grid-template-columns:1fr;gap:48px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ h1{font-size:46px}
+}
+@media (max-width:640px){
+ .wrap{padding:0 18px}
+ nav{display:none}
+ h1{font-size:38px}
+ .sol-head h2{font-size:32px}
+ .grid{grid-template-columns:1fr}
+ .stats{grid-template-columns:1fr 1fr 1fr}
+ .stats div{padding-right:14px;margin-right:14px}
+ .stats strong{font-size:22px}
+}
+</style>
+</head>
+<body>
+<div class="note">Design preview — new professional direction for the home page. The current site is unchanged.</div>
+
+<header>
+ <div class="wrap">
+  <a href="index.html" class="logo">aoinexa<i></i></a>
+  <nav><a href="index.html" class="on">Home</a><a href="solutions.html">Solutions</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+  <a href="contact.html" class="btn btn-dark btn-sm">Contact us <span class="ar">→</span></a>
+ </div>
+</header>
+
+<section class="hero">
+ <div class="wrap">
+  <div>
+   <span class="eyebrow mono"><b></b>IT system integrator · Est. 2019</span>
+   <h1 class="h">Enterprise IT infrastructure, <span>built to run.</span></h1>
+   <p class="lead">We design, supply and support the technology modern organisations run on — networks, cybersecurity, video collaboration, AI analytics and data storage — for enterprises and government.</p>
+   <div class="ctas">
+    <a href="solutions.html" class="btn btn-dark">Explore solutions <span class="ar">→</span></a>
+    <a href="contact.html" class="btn btn-line">Request a quote</a>
+   </div>
+   <div class="stats">
+    <div><strong>2019</strong><span>Incorporated</span></div>
+    <div><strong>7</strong><span>Solution areas</span></div>
+    <div><strong>30+</strong><span>Technology brands</span></div>
+   </div>
+  </div>
+
+  <div class="panel">
+   <div class="panel-top mono"><span>Fig. 01 — Network overview</span><span class="live"><i></i>All systems normal</span></div>
+   <svg viewBox="0 0 560 500" role="img" aria-label="Technical line drawing of an enterprise network: cloud, firewall, core switch, servers, video conferencing, AI CCTV camera and Wi-Fi access point, with data moving between them">
+    <defs>
+     <path id="l1" d="M280 108V130"/>
+     <path id="l2" d="M280 172V212"/>
+     <path id="l3" d="M200 258V282H98V306"/>
+     <path id="l4" d="M360 258V282H470V306"/>
+     <path id="l5" d="M250 258V414"/>
+     <path id="l6" d="M310 258V414"/>
+    </defs>
+
+    <!-- connections -->
+    <g fill="none" stroke="#94A3B8" stroke-width="1.4">
+     <path d="M280 108V130" class="ln" pathLength="1" style="animation-delay:.2s"/>
+     <path d="M280 172V212" class="ln" pathLength="1" style="animation-delay:.45s"/>
+     <path d="M200 258V282H98V306" class="ln" pathLength="1" style="animation-delay:.8s"/>
+     <path d="M360 258V282H470V306" class="ln" pathLength="1" style="animation-delay:.8s"/>
+     <path d="M250 258V414" class="ln" pathLength="1" style="animation-delay:.95s"/>
+     <path d="M310 258V414" class="ln" pathLength="1" style="animation-delay:.95s"/>
+    </g>
+
+    <g fill="#fff" stroke="#0F172A" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+     <!-- cloud -->
+     <g class="node" style="animation-delay:.05s">
+      <path d="M232 104h96a24 24 0 0 0 2-48 34 34 0 0 0-62-12 26 26 0 0 0-38 18 22 22 0 0 0 2 42z" fill="#FFF4EC"/>
+      <path d="M266 80h28M272 88h16" stroke="#EA580C"/>
+     </g>
+     <!-- firewall -->
+     <g class="node" style="animation-delay:.3s">
+      <rect x="215" y="130" width="130" height="42" rx="6"/>
+      <path d="M215 144h130M215 158h130M250 130v14M290 130v14M325 130v14M232 144v14M270 144v14M310 144v14M250 158v14M290 158v14M325 158v14" stroke="#CBD5E1" stroke-width="1.2"/>
+      <rect x="215" y="130" width="130" height="42" rx="6" fill="none"/>
+     </g>
+     <!-- core switch -->
+     <g class="node" style="animation-delay:.55s">
+      <rect x="160" y="212" width="240" height="46" rx="6"/>
+      <g fill="#F1F5F9" stroke-width="1.2">
+       <rect x="176" y="226" width="12" height="9" rx="1.5"/><rect x="192" y="226" width="12" height="9" rx="1.5"/><rect x="208" y="226" width="12" height="9" rx="1.5"/><rect x="224" y="226" width="12" height="9" rx="1.5"/><rect x="240" y="226" width="12" height="9" rx="1.5"/><rect x="256" y="226" width="12" height="9" rx="1.5"/><rect x="272" y="226" width="12" height="9" rx="1.5"/><rect x="288" y="226" width="12" height="9" rx="1.5"/><rect x="304" y="226" width="12" height="9" rx="1.5"/><rect x="320" y="226" width="12" height="9" rx="1.5"/>
+      </g>
+      <g stroke="none"><circle class="led" cx="182" cy="243" r="2.2"/><circle class="led" style="animation-delay:.6s" cx="198" cy="243" r="2.2"/><circle class="led" style="animation-delay:1.3s" cx="214" cy="243" r="2.2"/><circle class="led" style="animation-delay:.3s" cx="246" cy="243" r="2.2"/><circle class="led" style="animation-delay:1.7s" cx="278" cy="243" r="2.2"/><circle class="led" style="animation-delay:.9s" cx="310" cy="243" r="2.2"/></g>
+      <rect x="350" y="224" width="36" height="22" rx="3" fill="#FFF4EC" stroke="#EA580C" stroke-width="1.2"/>
+     </g>
+     <!-- server rack -->
+     <g class="node" style="animation-delay:1s">
+      <rect x="48" y="306" width="100" height="152" rx="6"/>
+      <g stroke-width="1.2"><rect x="58" y="318" width="80" height="20" rx="2"/><rect x="58" y="344" width="80" height="20" rx="2"/><rect x="58" y="370" width="80" height="20" rx="2"/><rect x="58" y="396" width="80" height="20" rx="2" fill="#FFF4EC"/><rect x="58" y="422" width="80" height="20" rx="2"/></g>
+      <path d="M66 328h34M66 354h34M66 380h34M66 406h34M66 432h34" stroke="#CBD5E1" stroke-width="1.2"/>
+      <g stroke="none"><circle class="led" cx="128" cy="328" r="2.4"/><circle class="led" style="animation-delay:.8s" cx="128" cy="354" r="2.4"/><circle class="led" style="animation-delay:1.5s" cx="128" cy="380" r="2.4"/><circle class="led" style="animation-delay:.4s" cx="128" cy="406" r="2.4"/><circle class="led" style="animation-delay:1.1s" cx="128" cy="432" r="2.4"/></g>
+     </g>
+     <!-- video conferencing display -->
+     <g class="node" style="animation-delay:1.05s">
+      <rect x="410" y="306" width="120" height="78" rx="6"/>
+      <rect x="418" y="314" width="104" height="58" rx="2" fill="#F8FAFC" stroke-width="1.2"/>
+      <path d="M470 384v16M446 404h48"/>
+      <g stroke-width="1.2"><circle cx="446" cy="336" r="7"/><path d="M434 360c2-8 22-8 24 0"/><circle cx="494" cy="336" r="7" fill="#FFF4EC" stroke="#EA580C"/><path d="M482 360c2-8 22-8 24 0" stroke="#EA580C"/></g>
+      <circle cx="470" cy="310" r="1.6" fill="#0F172A" stroke="none"/>
+     </g>
+     <!-- AI CCTV -->
+     <g class="node" style="animation-delay:1.15s">
+      <path d="M226 414h48M232 414v8h36v-8"/>
+      <path d="M232 422a18 18 0 0 0 36 0z" fill="#fff"/>
+      <circle cx="250" cy="430" r="5" fill="#0F172A" stroke="none"/>
+      
+     </g>
+     <!-- Wi-Fi AP -->
+     <g class="node" style="animation-delay:1.2s">
+      <rect x="290" y="414" width="40" height="14" rx="7"/>
+      <path d="M300 438q10 6 20 0M294 446q16 10 32 0" fill="none" stroke="#EA580C" stroke-width="1.4"/>
+     </g>
+    </g>
+
+    <!-- labels -->
+    <g class="node" style="animation-delay:1.3s">
+     <text class="lbl" x="352" y="84">CLOUD / SAAS</text>
+     <text class="lbl" x="356" y="155">FIREWALL · UTM</text>
+     <text class="lbl" x="408" y="239">CORE SWITCH</text>
+     <text class="lbl" x="48" y="480">SERVERS · NAS</text>
+     <text class="lbl" x="410" y="426">VIDEO CONFERENCING</text>
+     <text class="lbl" x="204" y="482">AI CCTV</text>
+     <text class="lbl" x="296" y="482">WI-FI 6</text>
+    </g>
+
+    <!-- data packets -->
+    <g fill="#EA580C">
+     <circle r="3.4"><animateMotion dur="1.6s" begin="1.8s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#l1"/></animateMotion></circle>
+     <circle r="3.4"><animateMotion dur="1.6s" begin="2.2s" repeatCount="indefinite"><mpath href="#l2"/></animateMotion></circle>
+     <circle r="3.4"><animateMotion dur="2.6s" begin="2s" repeatCount="indefinite"><mpath href="#l3"/></animateMotion></circle>
+     <circle r="3.4"><animateMotion dur="2.6s" begin="2.9s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#l4"/></animateMotion></circle>
+     <circle r="3.4"><animateMotion dur="2.2s" begin="2.4s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#l5"/></animateMotion></circle>
+     <circle r="3.4"><animateMotion dur="2.2s" begin="3.1s" repeatCount="indefinite"><mpath href="#l6"/></animateMotion></circle>
+    </g>
+   </svg>
+  </div>
+ </div>
+</section>
+
+<section class="partners">
+ <p class="mono">Technology partners we deploy and support</p>
+ <div class="row"><div class="track" id="track"></div></div>
+</section>
+
+<section class="sol">
+ <div class="wrap">
+  <div class="sol-head reveal">
+   <div><span class="mono">What we do · 07 practice areas</span><h2 class="h">Seven solution areas. One accountable partner.</h2></div>
+   <p>From the first site survey to installation and ongoing support, one team owns the outcome — across every layer of your IT.</p>
+  </div>
+  <div class="grid">
+   <a class="card reveal" href="solutions.html#network"><div class="card-top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="13" width="19" height="7" rx="1.5"/><path d="M6 16.5h.01M9 16.5h.01M12 16.5h.01"/><path d="M12 13V8M5 8h14M5 8V5M19 8V5M12 8V4" stroke="#EA580C"/></svg></span><span class="mono">01</span></div><h3>Network Infrastructure</h3><p>Switching, routing, Wi-Fi and structured cabling built for uptime.</p><span class="more">Learn more <span class="ar">→</span></span></a>
+   <a class="card reveal" href="solutions.html#security"><div class="card-top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l8 3v6c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10v-6z"/><rect x="9" y="11" width="6" height="5" rx="1" stroke="#EA580C"/><path d="M10.2 11V9.5a1.8 1.8 0 0 1 3.6 0V11" stroke="#EA580C"/></svg></span><span class="mono">02</span></div><h3>Cybersecurity</h3><p>Firewalls, endpoint and email security to protect every layer.</p><span class="more">Learn more <span class="ar">→</span></span></a>
+   <a class="card reveal" href="solutions.html#video"><div class="card-top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="13" rx="1.5"/><path d="M12 17v3M8 20.5h8"/><circle cx="12" cy="9.5" r="2.2" stroke="#EA580C"/><path d="M8.5 14c.8-1.6 2-2.2 3.5-2.2s2.7.6 3.5 2.2" stroke="#EA580C"/></svg></span><span class="mono">03</span></div><h3>Video Conferencing</h3><p>Meeting rooms, cameras, audio and displays that just work.</p><span class="more">Learn more <span class="ar">→</span></span></a>
+   <a class="card reveal" href="solutions.html#analytics"><div class="card-top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V4h3M18 4h3v3M21 17v3h-3M6 20H3v-3"/><circle cx="12" cy="9" r="2.4" stroke="#EA580C"/><path d="M8 17c.6-2.6 2-3.8 4-3.8s3.4 1.2 4 3.8" stroke="#EA580C"/></svg></span><span class="mono">04</span></div><h3>AI &amp; Video Analytics</h3><p>Surveillance that detects, counts and alerts — in real time.</p><span class="more">Learn more <span class="ar">→</span></span></a>
+   <a class="card reveal" href="solutions.html#storage"><div class="card-top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.8"/><path d="M4.5 5.5v13c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8v-13"/><path d="M4.5 12c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8" stroke="#EA580C"/></svg></span><span class="mono">05</span></div><h3>Data Storage &amp; Servers</h3><p>Servers, NAS/SAN and backup to keep data safe and available.</p><span class="more">Learn more <span class="ar">→</span></span></a>
+   <a class="card reveal" href="solutions.html#management"><div class="card-top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3.5" width="19" height="17" rx="1.5"/><path d="M2.5 8h19"/><path d="M7 17v-4M11 17v-6M15 17v-3" stroke="#EA580C"/><path d="M5.5 5.8h.01M8 5.8h.01"/></svg></span><span class="mono">06</span></div><h3>Enterprise Management</h3><p>Monitoring and IT asset management for full visibility.</p><span class="more">Learn more <span class="ar">→</span></span></a>
+   <a class="card reveal" href="solutions.html#hardware"><div class="card-top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="5" width="15" height="10" rx="1.2"/><path d="M2 18.5h20l-1.5-3.5h-17z"/><path d="M8 9h5" stroke="#EA580C"/></svg></span><span class="mono">07</span></div><h3>IT Hardware</h3><p>Desktops, laptops, printers and peripherals for every team.</p><span class="more">Learn more <span class="ar">→</span></span></a>
+   <a class="card card-cta reveal" href="contact.html"><div class="card-top"><span class="mono">Not sure where to start?</span></div><h3>Talk to an engineer about your requirement.</h3><p>Tell us your goals — we’ll recommend the right setup and send a clear proposal.</p><span class="more">Start a conversation <span class="ar">→</span></span></a>
+  </div>
+ </div>
+</section>
+
+<script>
+(function () {
+  var logos = ['cisco','fortinet','hikvision','juniper','dell','hp','sophos','poly','yealink','zoom','microsoft','samsung','lg','epson','canon','crestron','commscope','ruckus','sennheiser','qsc','avaya','benq','acer','dlink','grandstream','unify'];
+  var t = document.getElementById('track'), html = '';
+  logos.concat(logos).forEach(function (n, i) { html += '<img src="assets/logos/' + n + '.png" alt="' + (i < logos.length ? n : '') + '" loading="lazy">'; });
+  t.innerHTML = html;
+  var els = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); return; }
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: .12 });
+  els.forEach(function (e, i) { e.style.transitionDelay = (i % 4) * 0.07 + 's'; io.observe(e); });
+})();
+</script>
+</body>
+</html>
