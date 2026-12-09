@@ -1,0 +1,37 @@
+/* Aoinexa — motion layer. All states are added by assets/js/anim.js, so the
+   page reads fine without JavaScript, and nothing moves for reduced motion. */
+
+/* 5 · scroll reveal (uses `translate`, so inline rotate() on polaroids is kept) */
+.ao-reveal{opacity:0;translate:0 28px;transition:opacity .7s ease,translate .8s cubic-bezier(.2,.7,.2,1)}
+.ao-reveal.ao-in{opacity:1;translate:none}
+
+/* 1 + 2 · sketches draw themselves */
+.ao-draw{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.3s cubic-bezier(.45,.05,.3,1)}
+.ao-fade{opacity:0;transition:opacity .9s ease}
+svg.ao-drawn .ao-draw{stroke-dashoffset:0}
+svg.ao-drawn .ao-fade{opacity:1}
+
+/* 8 · cards lift and tilt */
+.ao-card{transition:translate .35s cubic-bezier(.2,.8,.2,1),rotate .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s ease,opacity .7s ease}
+.ao-card:hover,.ao-card:focus-visible{translate:0 -8px;rotate:-1deg;box-shadow:6px 8px 0 #111111}
+.ao-card:nth-of-type(even):hover,.ao-card:nth-of-type(even):focus-visible{rotate:1deg}
+
+/* 10 · buttons: orange sweep + arrow nudge */
+.ao-btn{background-image:linear-gradient(#EA580C,#EA580C)!important;background-repeat:no-repeat!important;background-size:0% 100%!important;background-position:left center!important;transition:background-size .4s cubic-bezier(.2,.8,.2,1),color .25s ease,border-color .25s ease}
+.ao-btn:hover,.ao-btn:focus-visible{background-size:100% 100%!important;color:#111111!important;border-color:#111111!important}
+.ao-arrow{display:inline-block;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+a:hover .ao-arrow,button:hover .ao-arrow,a:focus-visible .ao-arrow{transform:translateX(6px)}
+a:hover .ao-arrow-up,button:hover .ao-arrow-up,a:focus-visible .ao-arrow-up{transform:translate(4px,-4px)}
+
+/* 12 · map pin pulse */
+.ao-pulse{transform-box:fill-box;transform-origin:center;animation:aoPulse 2.2s ease-out infinite}
+.ao-pin{transform-box:fill-box;transform-origin:50% 100%;animation:aoBob 2.2s ease-in-out infinite}
+@keyframes aoPulse{0%{transform:scale(.4);opacity:.75}80%,100%{transform:scale(3.4);opacity:0}}
+@keyframes aoBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+
+@media (prefers-reduced-motion: reduce){
+ .ao-reveal,.ao-draw,.ao-fade{opacity:1!important;translate:none!important;stroke-dashoffset:0!important;transition:none!important}
+ .ao-card,.ao-btn,.ao-arrow{transition:none!important}
+ .ao-card:hover{translate:none;rotate:none}
+ .ao-pulse,.ao-pin{animation:none}
+}
