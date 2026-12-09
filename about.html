@@ -9,6 +9,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/site.css">
+<script src="assets/js/vendor/gsap.min.js" defer></script>
+<script src="assets/js/vendor/ScrollTrigger.min.js" defer></script>
+<script src="assets/js/vendor/ScrollSmoother.min.js" defer></script>
+<script src="assets/js/vendor/SplitText.min.js" defer></script>
 <script src="assets/js/site.js" defer></script>
 </head>
 <body>
@@ -20,6 +24,7 @@
   <button class="menu-btn" aria-label="Open menu" aria-controls="menu" aria-expanded="false"><span></span><span></span></button></div>
  </div>
 </header>
+<div id="smooth-wrapper"><div id="smooth-content">
 <section class="phero">
  <div class="wrap phero-in">
   <div>
@@ -27,7 +32,7 @@
    <h1 class="big big-sm">We make technology <span>work for you.</span></h1>
    <p class="lead2">An IT system integrator built around outcomes — headquartered in Rohtak, Haryana, and accountable from first survey to long-term support.</p>
   </div>
-  <figure class="fig reveal"><div class="ph tall"><img src="assets/photos/team.jpg" alt="Aoinexa team at work"></div><figcaption class="mono">Fig. 01 — Teamwork, every project</figcaption></figure>
+  <figure class="fig reveal"><div class="ph tall"><img data-speed="auto" src="assets/photos/team.jpg" alt="Aoinexa team at work"></div><figcaption class="mono">Fig. 01 — Teamwork, every project</figcaption></figure>
  </div>
 </section>
 
@@ -49,7 +54,7 @@
 </section>
 
 <section class="why">
- <img class="why-bg" src="assets/photos/hero-datacenter.jpg" alt="" loading="lazy">
+ <img class="why-bg" data-speed="auto" src="assets/photos/hero-datacenter.jpg" alt="" loading="lazy">
  <div class="why-shade"></div>
  <div class="wrap mv">
   <div class="reveal"><span class="mono" style="color:var(--accent)">Our mission</span><p class="mv-t">To give every organisation dependable, secure IT — designed right, delivered on time and supported for the long run.</p></div>
@@ -73,10 +78,10 @@
  <div class="wrap">
   <div class="sec-head reveal" style="padding:0"><div><span class="mono">How we work</span><h2 class="h2x">Simple, start to finish.</h2></div><p>A clear four-step process, so you always know what happens next and who is responsible.</p></div>
   <div class="steps">
-   <article class="step reveal"><div class="ph"><img src="assets/photos/assess.jpg" alt="Engineer assessing a site" loading="lazy"></div><span class="mono">Step 01</span><h3>Assess</h3><p>We study your site, users, existing systems and budget before recommending anything.</p></article>
-   <article class="step reveal"><div class="ph"><img src="assets/photos/design.jpg" alt="Solution design on paper" loading="lazy"></div><span class="mono">Step 02</span><h3>Design</h3><p>You get a clear solution design, a bill of materials and a transparent quote.</p></article>
-   <article class="step reveal"><div class="ph"><img src="assets/photos/deploy.jpg" alt="Installation in a server room" loading="lazy"></div><span class="mono">Step 03</span><h3>Deploy</h3><p>Certified engineers install, integrate and test everything — on schedule.</p></article>
-   <article class="step reveal"><div class="ph"><img src="assets/photos/support.jpg" alt="Support engineer on a call" loading="lazy"></div><span class="mono">Step 04</span><h3>Support</h3><p>Warranty handling, AMC and a single point of contact long after go-live.</p></article>
+   <article class="step reveal"><div class="ph"><img data-speed="auto" src="assets/photos/assess.jpg" alt="Engineer assessing a site" loading="lazy"></div><span class="mono">Step 01</span><h3>Assess</h3><p>We study your site, users, existing systems and budget before recommending anything.</p></article>
+   <article class="step reveal"><div class="ph"><img data-speed="auto" src="assets/photos/design.jpg" alt="Solution design on paper" loading="lazy"></div><span class="mono">Step 02</span><h3>Design</h3><p>You get a clear solution design, a bill of materials and a transparent quote.</p></article>
+   <article class="step reveal"><div class="ph"><img data-speed="auto" src="assets/photos/deploy.jpg" alt="Installation in a server room" loading="lazy"></div><span class="mono">Step 03</span><h3>Deploy</h3><p>Certified engineers install, integrate and test everything — on schedule.</p></article>
+   <article class="step reveal"><div class="ph"><img data-speed="auto" src="assets/photos/support.jpg" alt="Support engineer on a call" loading="lazy"></div><span class="mono">Step 04</span><h3>Support</h3><p>Warranty handling, AMC and a single point of contact long after go-live.</p></article>
   </div>
  </div>
 </section>
@@ -110,5 +115,6 @@
  </div>
  <div class="wrap legal">© 2026 Aoinexa Technologies Private Limited (formerly Mank Trading Private Limited) · CIN U62090HR2019PTC080064 · GSTIN 06AAMCM6402F1ZM</div>
 </footer>
+</div></div>
 </body>
 </html>

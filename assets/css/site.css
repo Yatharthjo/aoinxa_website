@@ -339,3 +339,34 @@ header.open .menu-btn span:last-child{top:21px;transform:rotate(-45deg)}
 .maplink{font-size:14px;font-weight:600;color:var(--ink);display:inline-flex;gap:6px}
 .maplink .ar{color:var(--accent)}
 .maplink:hover{color:var(--accent)}
+
+/* ---- scroll experience ---- */
+header{position:fixed;top:0;left:0;right:0;transition:box-shadow .3s,border-color .3s;border-bottom:1px solid transparent}
+header.scrolled{border-bottom-color:var(--line);box-shadow:0 8px 30px -20px rgba(24,24,27,.25)}
+#smooth-content{padding-top:96px}
+.ln-line{will-change:transform,opacity}
+.ph{position:relative}
+.ph img[data-speed]{position:absolute;left:0;top:-10%;width:100%;height:120%;object-fit:cover;transition:none}
+.why-bg[data-speed]{top:-15%;height:130%;inset:auto 0 auto 0}
+.sheet-wrap{translate:none}
+.showcase{position:relative;background:#111;color:#fff;padding:0 0 140px;overflow:hidden}
+.sc-word{height:100vh;display:grid;place-items:center;position:relative;z-index:0;pointer-events:none}
+.sc-word span{display:block;font-size:clamp(72px,16vw,260px);font-weight:600;letter-spacing:-.055em;line-height:1;color:#fff;will-change:transform}
+.sc-grid{position:relative;z-index:1;margin-top:-55vh;display:grid;grid-template-columns:1fr 1fr;gap:140px 9vw}
+.sc-card{position:relative;display:block}
+.sc-card:nth-child(even){margin-top:240px}
+.sc-card:nth-child(4n+1){margin-right:8%}
+.sc-card:nth-child(4n+3){margin-left:10%}
+.sc-card .ph{aspect-ratio:4/3.1;border-radius:6px;margin:0;border:0}
+.sc-tag{position:absolute;right:-14px;bottom:-18px;background:var(--accent);color:#fff;padding:12px 16px;border-radius:4px;font-size:13px;line-height:1.4;max-width:250px;transition:transform .3s}
+.sc-tag b{display:block;font-size:15px;font-weight:600}
+.sc-card:hover .sc-tag{transform:translate(-4px,-4px)}
+.sc-foot{position:relative;z-index:1;display:flex;justify-content:center;margin-top:120px}
+@media (max-width:960px){
+ #smooth-content{padding-top:76px}
+ .sc-grid{grid-template-columns:1fr;gap:90px;margin-top:-45vh}
+ .sc-card:nth-child(n){margin:0;width:76%}
+ .sc-card:nth-child(even){margin-left:auto}
+ .sc-grid{gap:150px}
+ .sc-tag{right:-8px;max-width:210px}
+}

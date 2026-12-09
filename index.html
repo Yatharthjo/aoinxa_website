@@ -9,6 +9,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/site.css">
+<script src="assets/js/vendor/gsap.min.js" defer></script>
+<script src="assets/js/vendor/ScrollTrigger.min.js" defer></script>
+<script src="assets/js/vendor/ScrollSmoother.min.js" defer></script>
+<script src="assets/js/vendor/SplitText.min.js" defer></script>
 <script src="assets/js/site.js" defer></script>
 </head>
 <body>
@@ -20,8 +24,9 @@
   <button class="menu-btn" aria-label="Open menu" aria-controls="menu" aria-expanded="false"><span></span><span></span></button></div>
  </div>
 </header>
+<div id="smooth-wrapper"><div id="smooth-content">
 <section class="hero2">
- <div class="sheet-wrap" aria-hidden="false"><svg class="dwg" viewBox="0 0 960 680" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Engineering drawing: exploded isometric view of a 1U network switch with numbered parts">
+ <div class="sheet-wrap" data-speed="0.82" aria-hidden="false"><svg class="dwg" viewBox="0 0 960 680" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Engineering drawing: exploded isometric view of a 1U network switch with numbered parts">
 <defs><pattern id="g" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M12 0H0V12" fill="none" stroke="#E4E4E7" stroke-width="0.5"/></pattern><pattern id="G" width="60" height="60" patternUnits="userSpaceOnUse"><rect width="60" height="60" fill="url(#g)"/><path d="M60 0H0V60" fill="none" stroke="#D4D4D8" stroke-width="0.7"/></pattern></defs>
 <rect width="960" height="680" fill="#fff"/>
 <rect x="28" y="28" width="904" height="624" fill="url(#G)"/>
@@ -102,6 +107,12 @@
  </div>
 </section>
 
+<section class="showcase" aria-label="Solutions deployed">
+ <div class="sc-word" aria-hidden="true"><span>DEPLOYED</span></div>
+ <div class="wrap sc-grid"><a class="sc-card" href="solutions.html#network" data-speed="0.9"><div class="ph"><img data-speed="auto" src="assets/photos/network.jpg" alt="Network Infrastructure" loading="lazy"></div><span class="sc-tag"><b>Network Infrastructure</b>Switching, Wi-Fi and structured cabling</span></a><a class="sc-card" href="solutions.html#security" data-speed="1.15"><div class="ph"><img data-speed="auto" src="assets/photos/security.jpg" alt="Cybersecurity" loading="lazy"></div><span class="sc-tag"><b>Cybersecurity</b>Firewalls, endpoint and email security</span></a><a class="sc-card" href="solutions.html#video" data-speed="1"><div class="ph"><img data-speed="auto" src="assets/photos/video.jpg" alt="Video Conferencing" loading="lazy"></div><span class="sc-tag"><b>Video Conferencing</b>Meeting rooms that just work</span></a><a class="sc-card" href="solutions.html#analytics" data-speed="1.2"><div class="ph"><img data-speed="auto" src="assets/photos/cctv.jpg" alt="AI &amp; Video Analytics" loading="lazy"></div><span class="sc-tag"><b>AI &amp; Video Analytics</b>Cameras that detect, count and alert</span></a><a class="sc-card" href="solutions.html#storage" data-speed="0.88"><div class="ph"><img data-speed="auto" src="assets/photos/storage.jpg" alt="Data Storage &amp; Servers" loading="lazy"></div><span class="sc-tag"><b>Data Storage &amp; Servers</b>Servers, NAS/SAN and backup</span></a><a class="sc-card" href="solutions.html#management" data-speed="1.12"><div class="ph"><img data-speed="auto" src="assets/photos/dashboard.jpg" alt="Enterprise Management" loading="lazy"></div><span class="sc-tag"><b>Enterprise Management</b>Monitoring and asset visibility</span></a><a class="sc-card" href="solutions.html#hardware" data-speed="0.95"><div class="ph"><img data-speed="auto" src="assets/photos/hardware.jpg" alt="IT Hardware" loading="lazy"></div><span class="sc-tag"><b>IT Hardware</b>Devices for every desk</span></a><a class="sc-card" href="solutions.html#network" data-speed="1.18"><div class="ph"><img data-speed="auto" src="assets/photos/deploy.jpg" alt="Installation &amp; Support" loading="lazy"></div><span class="sc-tag"><b>Installation &amp; Support</b>Certified engineers, on site</span></a></div>
+ <div class="wrap sc-foot"><a href="solutions.html" class="btn2 btn2-light">Explore all solutions <span class="ar">→</span></a></div>
+</section>
+
 <section class="process">
  <div class="wrap">
   <div class="sec-head reveal" style="padding:0">
@@ -109,16 +120,16 @@
    <p>A clear four-step process, so you always know what happens next and who is responsible.</p>
   </div>
   <div class="steps">
-   <article class="step reveal"><div class="ph"><img src="assets/photos/assess.jpg" alt="Engineer assessing a site" loading="lazy"></div><span class="mono">Step 01</span><h3>Assess</h3><p>We study your site, users, existing systems and budget before recommending anything.</p></article>
-   <article class="step reveal"><div class="ph"><img src="assets/photos/design.jpg" alt="Solution design on paper" loading="lazy"></div><span class="mono">Step 02</span><h3>Design</h3><p>You get a clear solution design, a bill of materials and a transparent quote.</p></article>
-   <article class="step reveal"><div class="ph"><img src="assets/photos/deploy.jpg" alt="Installation in a server room" loading="lazy"></div><span class="mono">Step 03</span><h3>Deploy</h3><p>Certified engineers install, integrate and test everything — on schedule.</p></article>
-   <article class="step reveal"><div class="ph"><img src="assets/photos/support.jpg" alt="Support engineer on a call" loading="lazy"></div><span class="mono">Step 04</span><h3>Support</h3><p>Warranty handling, AMC and a single point of contact long after go-live.</p></article>
+   <article class="step reveal"><div class="ph"><img data-speed="auto" src="assets/photos/assess.jpg" alt="Engineer assessing a site" loading="lazy"></div><span class="mono">Step 01</span><h3>Assess</h3><p>We study your site, users, existing systems and budget before recommending anything.</p></article>
+   <article class="step reveal"><div class="ph"><img data-speed="auto" src="assets/photos/design.jpg" alt="Solution design on paper" loading="lazy"></div><span class="mono">Step 02</span><h3>Design</h3><p>You get a clear solution design, a bill of materials and a transparent quote.</p></article>
+   <article class="step reveal"><div class="ph"><img data-speed="auto" src="assets/photos/deploy.jpg" alt="Installation in a server room" loading="lazy"></div><span class="mono">Step 03</span><h3>Deploy</h3><p>Certified engineers install, integrate and test everything — on schedule.</p></article>
+   <article class="step reveal"><div class="ph"><img data-speed="auto" src="assets/photos/support.jpg" alt="Support engineer on a call" loading="lazy"></div><span class="mono">Step 04</span><h3>Support</h3><p>Warranty handling, AMC and a single point of contact long after go-live.</p></article>
   </div>
  </div>
 </section>
 
 <section class="why">
- <img class="why-bg" src="assets/photos/hero-datacenter.jpg" alt="" loading="lazy">
+ <img class="why-bg" data-speed="auto" src="assets/photos/hero-datacenter.jpg" alt="" loading="lazy">
  <div class="why-shade"></div>
  <div class="wrap why-in">
   <div class="reveal">
@@ -143,9 +154,9 @@
    <p>From a single office to multi-site campuses, we right-size the solution to the organisation.</p>
   </div>
   <div class="serve-grid">
-   <div class="serve-card reveal"><div class="ph"><img src="assets/photos/security.jpg" alt="Secure government IT" loading="lazy"></div><div class="serve-body"><span class="mono">01 · Public sector</span><h3>Government &amp; public sector</h3><p>Compliant procurement, secure deployments and complete documentation.</p></div></div>
-   <div class="serve-card reveal"><div class="ph"><img src="assets/photos/network.jpg" alt="Enterprise network" loading="lazy"></div><div class="serve-body"><span class="mono">02 · Enterprise</span><h3>Enterprises</h3><p>Scalable IT across offices, campuses and data centres, managed as one.</p></div></div>
-   <div class="serve-card reveal"><div class="ph"><img src="assets/photos/hardware.jpg" alt="Office IT hardware" loading="lazy"></div><div class="serve-body"><span class="mono">03 · SMB</span><h3>Growing businesses</h3><p>Right-sized IT that’s easy to manage today and ready to grow tomorrow.</p></div></div>
+   <div class="serve-card reveal"><div class="ph"><img data-speed="auto" src="assets/photos/security.jpg" alt="Secure government IT" loading="lazy"></div><div class="serve-body"><span class="mono">01 · Public sector</span><h3>Government &amp; public sector</h3><p>Compliant procurement, secure deployments and complete documentation.</p></div></div>
+   <div class="serve-card reveal"><div class="ph"><img data-speed="auto" src="assets/photos/network.jpg" alt="Enterprise network" loading="lazy"></div><div class="serve-body"><span class="mono">02 · Enterprise</span><h3>Enterprises</h3><p>Scalable IT across offices, campuses and data centres, managed as one.</p></div></div>
+   <div class="serve-card reveal"><div class="ph"><img data-speed="auto" src="assets/photos/hardware.jpg" alt="Office IT hardware" loading="lazy"></div><div class="serve-body"><span class="mono">03 · SMB</span><h3>Growing businesses</h3><p>Right-sized IT that’s easy to manage today and ready to grow tomorrow.</p></div></div>
   </div>
  </div>
 </section>
@@ -174,5 +185,6 @@
  </div>
  <div class="wrap legal">© 2026 Aoinexa Technologies Private Limited (formerly Mank Trading Private Limited) · CIN U62090HR2019PTC080064 · GSTIN 06AAMCM6402F1ZM</div>
 </footer>
+</div></div>
 </body>
 </html>

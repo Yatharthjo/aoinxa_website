@@ -9,6 +9,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/site.css">
+<script src="assets/js/vendor/gsap.min.js" defer></script>
+<script src="assets/js/vendor/ScrollTrigger.min.js" defer></script>
+<script src="assets/js/vendor/ScrollSmoother.min.js" defer></script>
+<script src="assets/js/vendor/SplitText.min.js" defer></script>
 <script src="assets/js/site.js" defer></script>
 </head>
 <body>
@@ -20,6 +24,7 @@
   <button class="menu-btn" aria-label="Open menu" aria-controls="menu" aria-expanded="false"><span></span><span></span></button></div>
  </div>
 </header>
+<div id="smooth-wrapper"><div id="smooth-content">
 <section class="phero">
  <div class="wrap phero-in">
   <div>
@@ -37,7 +42,7 @@
 </section>
 <section class="solb" id="network">
  <div class="wrap solb-in">
-  <figure class="fig reveal"><div class="ph"><img src="assets/photos/network.jpg" alt="Network Infrastructure" loading="lazy"></div><figcaption class="mono">Fig. 01 — Network Infrastructure</figcaption></figure>
+  <figure class="fig reveal"><div class="ph"><img data-speed="auto" src="assets/photos/network.jpg" alt="Network Infrastructure" loading="lazy"></div><figcaption class="mono">Fig. 01 — Network Infrastructure</figcaption></figure>
   <div class="solb-txt reveal">
    <span class="mono">01 / 07</span>
    <h2 class="h2x">Network Infrastructure</h2>
@@ -52,7 +57,7 @@
 </section>
 <section class="solb flip" id="security">
  <div class="wrap solb-in">
-  <figure class="fig reveal"><div class="ph"><img src="assets/photos/security.jpg" alt="Cybersecurity" loading="lazy"></div><figcaption class="mono">Fig. 02 — Cybersecurity</figcaption></figure>
+  <figure class="fig reveal"><div class="ph"><img data-speed="auto" src="assets/photos/security.jpg" alt="Cybersecurity" loading="lazy"></div><figcaption class="mono">Fig. 02 — Cybersecurity</figcaption></figure>
   <div class="solb-txt reveal">
    <span class="mono">02 / 07</span>
    <h2 class="h2x">Cybersecurity</h2>
@@ -67,7 +72,7 @@
 </section>
 <section class="solb" id="video">
  <div class="wrap solb-in">
-  <figure class="fig reveal"><div class="ph"><img src="assets/photos/video.jpg" alt="Video Conferencing" loading="lazy"></div><figcaption class="mono">Fig. 03 — Video Conferencing</figcaption></figure>
+  <figure class="fig reveal"><div class="ph"><img data-speed="auto" src="assets/photos/video.jpg" alt="Video Conferencing" loading="lazy"></div><figcaption class="mono">Fig. 03 — Video Conferencing</figcaption></figure>
   <div class="solb-txt reveal">
    <span class="mono">03 / 07</span>
    <h2 class="h2x">Video Conferencing</h2>
@@ -82,7 +87,7 @@
 </section>
 <section class="solb flip" id="analytics">
  <div class="wrap solb-in">
-  <figure class="fig reveal"><div class="ph"><img src="assets/photos/cctv.jpg" alt="AI &amp; Video Analytics" loading="lazy"></div><figcaption class="mono">Fig. 04 — AI &amp; Video Analytics</figcaption></figure>
+  <figure class="fig reveal"><div class="ph"><img data-speed="auto" src="assets/photos/cctv.jpg" alt="AI &amp; Video Analytics" loading="lazy"></div><figcaption class="mono">Fig. 04 — AI &amp; Video Analytics</figcaption></figure>
   <div class="solb-txt reveal">
    <span class="mono">04 / 07</span>
    <h2 class="h2x">AI &amp; Video Analytics</h2>
@@ -97,7 +102,7 @@
 </section>
 <section class="solb" id="storage">
  <div class="wrap solb-in">
-  <figure class="fig reveal"><div class="ph"><img src="assets/photos/storage.jpg" alt="Data Storage &amp; Servers" loading="lazy"></div><figcaption class="mono">Fig. 05 — Data Storage &amp; Servers</figcaption></figure>
+  <figure class="fig reveal"><div class="ph"><img data-speed="auto" src="assets/photos/storage.jpg" alt="Data Storage &amp; Servers" loading="lazy"></div><figcaption class="mono">Fig. 05 — Data Storage &amp; Servers</figcaption></figure>
   <div class="solb-txt reveal">
    <span class="mono">05 / 07</span>
    <h2 class="h2x">Data Storage &amp; Servers</h2>
@@ -112,7 +117,7 @@
 </section>
 <section class="solb flip" id="management">
  <div class="wrap solb-in">
-  <figure class="fig reveal"><div class="ph"><img src="assets/photos/dashboard.jpg" alt="Enterprise Management" loading="lazy"></div><figcaption class="mono">Fig. 06 — Enterprise Management</figcaption></figure>
+  <figure class="fig reveal"><div class="ph"><img data-speed="auto" src="assets/photos/dashboard.jpg" alt="Enterprise Management" loading="lazy"></div><figcaption class="mono">Fig. 06 — Enterprise Management</figcaption></figure>
   <div class="solb-txt reveal">
    <span class="mono">06 / 07</span>
    <h2 class="h2x">Enterprise Management</h2>
@@ -127,7 +132,7 @@
 </section>
 <section class="solb" id="hardware">
  <div class="wrap solb-in">
-  <figure class="fig reveal"><div class="ph"><img src="assets/photos/hardware.jpg" alt="IT Hardware" loading="lazy"></div><figcaption class="mono">Fig. 07 — IT Hardware</figcaption></figure>
+  <figure class="fig reveal"><div class="ph"><img data-speed="auto" src="assets/photos/hardware.jpg" alt="IT Hardware" loading="lazy"></div><figcaption class="mono">Fig. 07 — IT Hardware</figcaption></figure>
   <div class="solb-txt reveal">
    <span class="mono">07 / 07</span>
    <h2 class="h2x">IT Hardware</h2>
@@ -154,5 +159,6 @@
  </div>
  <div class="wrap legal">© 2026 Aoinexa Technologies Private Limited (formerly Mank Trading Private Limited) · CIN U62090HR2019PTC080064 · GSTIN 06AAMCM6402F1ZM</div>
 </footer>
+</div></div>
 </body>
 </html>
