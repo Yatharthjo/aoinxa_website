@@ -67,27 +67,56 @@
   }
 
   // =====================================================================
-  // HOMEPAGE HERO — pinned; the switch explodes apart frame by frame
+  // HOMEPAGE HERO — pinned; scrolling scrubs an image sequence like video
   // =====================================================================
-  var hero = document.querySelector('.hero2');
+  var hero = document.querySelector('.seqhero');
   if (hero) {
-    var dwg = hero.querySelector('.dwg'), q = function (s) { return dwg.querySelector(s); };
-    var parts = { plate: q('.p-plate'), cover: q('.p-cover'), board: q('.p-board'), fans: q('.p-fans'), chassis: q('.p-chassis') };
-    // assemble on load
-    gsap.set('.sheet-wrap', { rotate: desktop ? -28 : -14 });
-    gsap.from([parts.chassis, parts.fans, parts.board, parts.cover, parts.plate], { opacity: 0, duration: 0.9, stagger: 0.18, ease: 'power2.out', delay: 0.2 });
-    gsap.from(q('.callouts'), { opacity: 0, duration: 0.8, delay: 1.3 });
-    var htl = gsap.timeline({ scrollTrigger: desktop
-      ? { trigger: hero, start: 'top top', end: '+=140%', scrub: 0.8, pin: true, anticipatePin: 1 }
-      : S(hero, 'top top', 'bottom top') });
-    htl.to(parts.plate, { y: -120, ease: 'none' }, 0)
-       .to(parts.cover, { y: -80, ease: 'none' }, 0)
-       .to(parts.board, { y: -30, ease: 'none' }, 0)
-       .to(parts.fans, { y: 20, ease: 'none' }, 0)
-       .to(parts.chassis, { y: 70, ease: 'none' }, 0)
-       .to('.sheet-wrap', { rotate: desktop ? -12 : -6, scale: 1.1, xPercent: -6, ease: 'none' }, 0)
-       .to('.hero2 .big', { yPercent: -18, opacity: 0.25, ease: 'none' }, 0.25)
-       .to('.hero2-foot', { y: -40, opacity: 0, ease: 'none' }, 0.35);
+    var stage = hero.querySelector('.seq-stage'), cv = hero.querySelector('.seq-cv'), ctx = cv.getContext('2d');
+    var N = +stage.getAttribute('data-frames'), imgs = [], hud = hero.querySelector('.seq-n');
+    var seq = { f: 0 }, shown = -1;
+    var src = function (i) { return 'assets/seq/f' + ('00' + i).slice(-3) + '.webp'; };
+    var fit = function () {
+      var r = cv.getBoundingClientRect(), d = Math.min(window.devicePixelRatio || 1, 2);
+      cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d); shown = -1; draw();
+    };
+    var draw = function () {
+      var i = Math.round(seq.f), j = i;
+      while (j > 0 && !(imgs[j] && imgs[j].complete && imgs[j].naturalWidth)) j--;      // nearest loaded frame
+      var im = imgs[j]; if (!im || !im.naturalWidth || j === shown) return;
+      var s = Math.min(cv.width / im.naturalWidth, cv.height / im.naturalHeight);
+      var w = im.naturalWidth * s, h = im.naturalHeight * s;
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      ctx.drawImage(im, (cv.width - w) / 2, (cv.height - h) / 2, w, h);
+      shown = j; if (hud) hud.textContent = ('00' + j).slice(-3);
+      if (!hero.classList.contains('seq-ready')) hero.classList.add('seq-ready');
+    };
+    // frame 0 first, then every frame in the background
+    imgs[0] = new Image(); imgs[0].onload = function () { fit(); }; imgs[0].src = src(0);
+    for (var i = 1; i < N; i++) { imgs[i] = new Image(); imgs[i].decoding = 'async'; imgs[i].onload = draw; imgs[i].src = src(i); }
+    window.addEventListener('resize', fit);
+
+    var wide = window.matchMedia('(min-width: 961px)').matches;
+    var caps = $$('.seq-cap', hero);
+    // entrance
+    gsap.from(stage, { opacity: 0, x: 60, duration: 1.4, ease: 'power3.out', delay: 0.1 });
+    gsap.from('.seqhero .hero2-foot', { opacity: 0, y: 30, duration: 1, ease: 'power3.out', delay: 0.5 });
+    if (wide) {
+      var tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: {
+        trigger: hero, start: 'top 96px', end: '+=' + (N * 32), pin: true, scrub: 0.5, anticipatePin: 1 } });
+      tl.to(seq, { f: N - 1, duration: 1, onUpdate: draw }, 0)
+        .to(hero.querySelector('.seq-prog i'), { scaleX: 1, duration: 1 }, 0)
+        .to('.seqhero .hero2-in', { opacity: 0, y: -60, duration: 0.08 }, 0.02);
+      var slots = [[0.1, 0.3], [0.32, 0.53], [0.55, 0.76], [0.78, 1]];
+      caps.forEach(function (c, k) {
+        var s = slots[k];
+        tl.fromTo(c, { autoAlpha: 0, y: 50 }, { autoAlpha: 1, y: 0, duration: 0.05 }, s[0]);
+        if (k < caps.length - 1) tl.to(c, { autoAlpha: 0, y: -50, duration: 0.05 }, s[1] - 0.05);
+      });
+    } else {
+      gsap.to(seq, { f: N - 1, ease: 'none', onUpdate: draw,
+        scrollTrigger: { trigger: stage, start: 'top 75%', end: 'bottom 15%', scrub: 0.4 } });
+      caps.forEach(function (c) { gsap.from(c, { opacity: 0, y: 40, ease: 'none', scrollTrigger: S(c, 'top 95%', 'top 70%') }); });
+    }
   }
 
   // =====================================================================
