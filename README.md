@@ -1,0 +1,32 @@
+# Aoinexa Technologies — Website
+
+Static website for **Aoinexa Technologies Private Limited**, Rohtak, Haryana.
+
+## Pages
+| File | Page |
+|---|---|
+| `index.html` | Home |
+| `solutions.html` | Solutions & products |
+| `about.html` | About us |
+| `contact.html` | Contact & quote request |
+
+`assets/logos/` holds technology-partner logos, `assets/partners/` holds growth-partner logos, and `assets/photos/` holds photos.
+
+## Run locally
+Open `index.html` in a browser, or serve the folder:
+
+```bash
+python3 -m http.server 8000
+```
+
+## Deploy
+Plain HTML/CSS, so no build step is needed. It works on GitHub Pages (Settings → Pages → deploy from the `main` branch, root folder), Netlify, Vercel or any web host.
+
+## To do
+- Add the phone number (Contact page and footers).
+- Replace `aoinexa@gmail.com` with a domain email once the domain is set up.
+- Connect the contact form to a form service. It currently opens the visitor's email app.
+- Add brochures and a live Google Map if wanted.
+
+## Image credits
+Photos are from [Unsplash](https://unsplash.com) and used under the Unsplash License. Partner logos are trademarks of their respective owners.
