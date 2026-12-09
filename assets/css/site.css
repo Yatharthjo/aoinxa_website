@@ -370,3 +370,41 @@ header.scrolled{border-bottom-color:var(--line);box-shadow:0 8px 30px -20px rgba
  .sc-grid{gap:150px}
  .sc-tag{right:-8px;max-width:210px}
 }
+
+/* ---- scroll-scrubbed mode (GSAP running) ---- */
+.gsap .reveal{transition:none;opacity:1;translate:none}
+.gsap .dwg .part,.gsap .dwg .callouts{animation:none;opacity:1}
+.gsap .sheet-wrap{rotate:none}
+.gsap .facts div,.gsap .steps>*,.gsap .serve-grid>*,.gsap .values>*{transition:none}
+
+/* ---- homepage: horizontal solution frames ---- */
+.hz{background:#111;color:#fff;padding:110px 0 44px;overflow:hidden}
+.hz .h2x{color:#fff;max-width:720px}
+.hz .mono{color:#A1A1AA}
+.hz-head{display:flex;justify-content:space-between;align-items:end;gap:32px;margin-bottom:44px}
+.hz-count{font-size:15px;color:#fff !important;white-space:nowrap}
+.hz-cur{color:var(--accent)}
+.hz-track{display:flex;gap:36px;width:max-content;padding-left:max(32px,calc((100vw - 1240px) / 2 + 32px));padding-right:64px}
+.hz-panel{flex:0 0 auto;width:min(980px,72vw);height:min(520px,56vh);display:grid;grid-template-columns:1.1fr 1fr;background:#1A1A1D;border:1px solid #2A2A2E;border-radius:14px;overflow:hidden}
+.hz-img{overflow:hidden;position:relative}
+.hz-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hz-txt{padding:40px 38px;display:flex;flex-direction:column;justify-content:center}
+.hz-txt h3{font-family:Inter,sans-serif;font-size:clamp(26px,2.4vw,36px);font-weight:500;letter-spacing:-.03em;line-height:1.1;margin:12px 0 10px;color:#fff}
+.hz-txt p{color:#A1A1AA;margin:0 0 22px;font-size:16px}
+.hz .ticks{grid-template-columns:1fr;gap:10px;margin:0 0 26px}
+.hz .ticks li{color:#E4E4E7;font-size:15px}
+.hz .more{color:#fff}
+.hz-cta{grid-template-columns:1fr;width:min(560px,48vw);background:var(--accent);border-color:var(--accent)}
+.hz-cta .mono,.hz-cta p{color:#FFE7DA !important}
+.hz-cta .btn2-light:hover{background:#111;color:#fff}
+.hz-bar{height:2px;background:#2A2A2E;margin-top:40px}
+.hz-bar i{display:block;height:100%;background:var(--accent);transform:scaleX(0);transform-origin:left}
+@media (max-width:1024px){
+ .hz{padding:80px 0}
+ .hz-head{flex-direction:column;align-items:start}
+ .hz-track{flex-direction:column;width:auto;padding:0 18px;gap:28px}
+ .hz-panel,.hz-cta{width:100%;height:auto;grid-template-columns:1fr}
+ .hz-img{aspect-ratio:4/3}
+ .hz-txt{padding:28px 24px}
+ .hz-bar{display:none}
+}

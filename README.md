@@ -13,7 +13,7 @@ Static website for **Aoinexa Technologies Private Limited**, Rohtak, Haryana.
 Shared styles are in `assets/css/site.css` and shared behaviour (mobile menu, scroll reveal, contact form) in `assets/js/site.js`. `assets/logos/` holds technology-partner logos, `assets/partners/` holds growth-partner logos, and `assets/photos/` holds photos.
 
 ## Scroll effects
-Smooth scrolling, line-by-line heading reveals, the pinned "DEPLOYED" showcase, photo parallax and count-up numbers use [GSAP](https://gsap.com) 3.13 (ScrollTrigger, ScrollSmoother, SplitText). The library files are in `assets/js/vendor/` under GSAP's free standard license.
+Every animation is tied to the scroll position (it plays forward as you scroll down and rewinds as you scroll up): the pinned hero whose switch drawing explodes apart, the pinned horizontal solution frames, word-by-word statements, line-by-line headings, opening photos, scroll-driven logo rows and count-up numbers. They use [GSAP](https://gsap.com) 3.13 (ScrollTrigger, ScrollSmoother, SplitText). The library files are in `assets/js/vendor/` under GSAP's free standard license.
 
 ## Run locally
 Open `index.html` in a browser, or serve the folder:
