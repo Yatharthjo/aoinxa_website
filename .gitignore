@@ -1,2 +1,5 @@
 .DS_Store
 Thumbs.db
+
+# downloadable copies of the site
+*.zip
