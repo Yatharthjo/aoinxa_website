@@ -41,7 +41,7 @@
     pinCircle.setAttribute('fill', '#EA580C');
   }
 
-  if (!('IntersectionObserver' in window)) return;
+  if (!('IntersectionObserver' in window)) { $$('.ao-hero').forEach(function (h) { h.classList.add('ao-live'); }); return; }
 
   // 1 + 2 · sketches (and scribble underlines) draw themselves
   var drawSvgs = $$('svg').filter(function (s) {
@@ -84,7 +84,10 @@
     entries.forEach(function (e) {
       if (!e.isIntersecting) return;
       var t = e.target;
-      if (t.tagName.toLowerCase() === 'svg') t.classList.add('ao-drawn');
+      if (t.tagName.toLowerCase() === 'svg') {
+        t.classList.add('ao-drawn');
+        if (t.classList.contains('ao-hero')) setTimeout(function () { t.classList.add('ao-live'); }, 2600);
+      }
       else {
         t.classList.add('ao-in');
         // after the reveal, drop the stagger delay so hover effects respond at once
