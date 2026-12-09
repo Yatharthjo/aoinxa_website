@@ -1,7 +1,6 @@
 /* Aoinexa — motion layer (see assets/css/anim.css). */
 (function () {
-  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+    var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
 
   // 10 · wrap "→" so it can nudge; mark solid / outlined buttons for the orange sweep
   $$('a, button').forEach(function (el) {
@@ -42,7 +41,7 @@
     pinCircle.setAttribute('fill', '#EA580C');
   }
 
-  if (reduce || !('IntersectionObserver' in window)) return;
+  if (!('IntersectionObserver' in window)) return;
 
   // 1 + 2 · sketches (and scribble underlines) draw themselves
   var drawSvgs = $$('svg').filter(function (s) {
