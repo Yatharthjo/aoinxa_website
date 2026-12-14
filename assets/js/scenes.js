@@ -178,7 +178,7 @@
   // ------------------------------------------------------------------ scene 2: a rack fills up, one solution area at a time
   var RACK_DEV = [  // [solution 0..6, U position, U height, kind] — installed bottom to top in solution order
     [0, 1, 1, 'switch'], [0, 2, 1, 'patch'], [1, 4, 1, 'firewall'], [2, 6, 1, 'codec'], [3, 8, 2, 'nvr'],
-    [4, 11, 2, 'server'], [4, 13, 2, 'server'], [4, 15, 2, 'storage'], [5, 18, 1, 'kvm'], [6, 20, 3, 'ups']
+    [4, 11, 1, 'kvm'], [5, 13, 2, 'server'], [5, 15, 2, 'storage'], [5, 17, 2, 'server'], [6, 20, 3, 'ups']
   ];
   var RACK_ORDER = [0, 1, 2, 3, 4, 5, 6];
   function rackFront(r, b, kind, lit) {

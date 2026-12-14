@@ -154,10 +154,18 @@
   // TEXT — statements light up word by word, headings rise line by line
   // =====================================================================
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(function () {
-    $$('.statement, .mv-t').forEach(function (el) {
+    $$('.statement:not(.skew), .mv-t').forEach(function (el) {
       SplitText.create(el, { type: 'words', autoSplit: true, onSplit: function (self) {
         return gsap.fromTo(self.words, { opacity: 0.12 }, { opacity: 1, stagger: 0.1, ease: 'none',
           scrollTrigger: S(el, 'top 85%', 'bottom 50%') });
+      } });
+    });
+    // slanted, blurred lines straighten out as they scroll in
+    $$('.statement.skew').forEach(function (el) {
+      SplitText.create(el, { type: 'lines', autoSplit: true, linesClass: 'line', onSplit: function (self) {
+        return gsap.fromTo(self.lines, { skewX: -28, rotate: -2, yPercent: 60, opacity: 0.12, filter: 'blur(6px)' },
+          { skewX: 0, rotate: 0, yPercent: 0, opacity: 1, filter: 'blur(0px)', stagger: 0.15, ease: 'none',
+            scrollTrigger: S(el, 'top 88%', 'bottom 55%') });
       } });
     });
     $$('.h2x, .big').forEach(function (el) {
@@ -229,6 +237,46 @@
     var flip = b.classList.contains('flip');
     gsap.from(b.querySelector('.fig'), { xPercent: flip ? 12 : -12, ease: 'none', scrollTrigger: S(b, 'top bottom', 'top 35%') });
     gsap.from(b.querySelector('.solb-txt'), { xPercent: flip ? -8 : 8, ease: 'none', scrollTrigger: S(b, 'top bottom', 'top 35%') });
+  });
+
+  // =====================================================================
+  // JEWAR-STYLE PIECES
+  // =====================================================================
+  // orange band of solution names slides with the scroll
+  $$('.band-track').forEach(function (t) {
+    gsap.fromTo(t, { xPercent: 0 }, { xPercent: -33.333, ease: 'none', scrollTrigger: S(t.closest('.band'), 'top bottom', 'bottom top') });
+  });
+  // giant SOLUTIONS word stays put while photos float past it at different speeds
+  $$('.float').forEach(function (f) {
+    var word = f.querySelector('.float-word');
+    ScrollTrigger.create({ trigger: f, start: wide ? 'top 96px' : 'top 76px', end: function () { return 'bottom ' + (word.offsetHeight + (wide ? 96 : 76)) + 'px'; },
+      pin: word, pinSpacing: false, invalidateOnRefresh: true });
+    gsap.fromTo(word.querySelector('span'), { scale: 1.15, opacity: 0.35 }, { scale: 0.9, opacity: 1, ease: 'none', scrollTrigger: S(f, 'top bottom', 'bottom bottom') });
+    $$('.flc', f).forEach(function (c) {
+      var sp = +c.getAttribute('data-f') || 1;
+      gsap.fromTo(c, { y: 160 * sp }, { y: -160 * sp, ease: 'none', scrollTrigger: S(c, 'top bottom', 'bottom top') });
+      gsap.fromTo(c.querySelector('img'), { scale: 1.25 }, { scale: 1, ease: 'none', scrollTrigger: S(c, 'top bottom', 'bottom top') });
+      gsap.from(c.querySelector('.ftag'), { xPercent: -30, opacity: 0, ease: 'none', scrollTrigger: S(c, 'top 85%', 'top 55%') });
+    });
+  });
+  // WHY AOINEXA: huge word shrinks into place while pinned
+  $$('.bigword').forEach(function (b) {
+    gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: b, start: wide ? 'top 96px' : 'top 76px', end: '+=' + (wide ? 900 : 600), pin: true, scrub: 0.6, anticipatePin: 1 } })
+      .fromTo(b.querySelector('.bw-t'), { scale: 2.6, letterSpacing: '0.04em' }, { scale: 1, letterSpacing: '-0.06em', duration: 1 }, 0)
+      .fromTo(b.querySelector('.bw-k'), { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.3 }, 0.6);
+  });
+  // closing line rises word by word
+  $$('.bigcta-t').forEach(function (el) {
+    SplitText.create(el, { type: 'words', autoSplit: true, onSplit: function (self) {
+      return gsap.from(self.words, { yPercent: 80, opacity: 0, rotate: 4, stagger: 0.08, ease: 'none', scrollTrigger: S(el, 'top 92%', 'top 50%') });
+    } });
+  });
+  $$('.circ').forEach(function (c) { gsap.from(c, { scale: 0.4, rotate: -90, opacity: 0, ease: 'none', scrollTrigger: S(c, 'top 98%', 'top 70%') }); });
+  // solution photos stay beside their product list while it scrolls (desktop)
+  if (wide) $$('.solb').forEach(function (b) {
+    var fig = b.querySelector('.fig'), txt = b.querySelector('.solb-txt');
+    ScrollTrigger.create({ trigger: b, start: 'top 130px', end: function () { return '+=' + Math.max(0, txt.offsetHeight - fig.offsetHeight); },
+      pin: fig, pinSpacing: false, invalidateOnRefresh: true });
   });
 
   window.addEventListener('load', function () { ScrollTrigger.refresh(); });
