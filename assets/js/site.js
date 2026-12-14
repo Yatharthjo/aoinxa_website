@@ -89,7 +89,7 @@
     var render = function () {
       if (!dirty || !live || !W) return; dirty = false;
       g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height);
-      var rc = W > 960 ? [W * 0.3, 0, W * 0.7, H * 0.95] : [0, H * 0.06, W, H * (name === 'office' ? 0.5 : 0.52)];
+      var x0 = W > 1600 ? 0.38 : 0.3, rc = W > 960 ? [W * x0, 0, W * (1 - x0), H * 0.95] : [0, H * 0.06, W, H * (name === 'office' ? 0.5 : 0.52)];
       var sc = Math.min(rc[2] / 1200, rc[3] / 900);
       g.setTransform(dpr * sc, 0, 0, dpr * sc, dpr * (rc[0] + (rc[2] - 1200 * sc) / 2), dpr * (rc[1] + (rc[3] - 900 * sc) / 2));
       g.lineJoin = 'round'; g.lineCap = 'round';
