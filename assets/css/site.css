@@ -588,3 +588,5 @@ header.scrolled{border-bottom-color:var(--line);box-shadow:0 8px 30px -20px rgba
 }
 .seqs{min-height:480px}
 .flc{align-self:start}.flc .fimg{position:relative}.ftag{box-shadow:0 18px 40px -18px rgba(0,0,0,.6)}
+
+.solph img{transition:none}

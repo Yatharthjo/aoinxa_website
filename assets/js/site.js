@@ -200,7 +200,7 @@
 
   // photos open up from a smaller crop and drift inside their frame
   $$('.ph').forEach(function (ph) {
-    if (ph.closest('.hz')) return;
+    if (ph.closest('.hz') || ph.closest('.solb')) return;
     gsap.fromTo(ph, { clipPath: 'inset(16% 12% 16% 12% round 10px)' }, { clipPath: 'inset(0% 0% 0% 0% round 10px)', ease: 'none',
       scrollTrigger: S(ph, 'top 98%', 'top 45%') });
   });
@@ -235,7 +235,8 @@
   // solutions page: each block's photo and text slide in from opposite sides
   $$('.solb').forEach(function (b) {
     var flip = b.classList.contains('flip');
-    gsap.from(b.querySelector('.fig'), { xPercent: flip ? 12 : -12, ease: 'none', scrollTrigger: S(b, 'top bottom', 'top 35%') });
+    var im = b.querySelector('.solph img');   // one calm effect: the photo drifts inside its frame
+    if (im) gsap.fromTo(im, { yPercent: -5, scale: 1.12 }, { yPercent: 5, scale: 1.12, ease: 'none', scrollTrigger: S(b, 'top bottom', 'bottom top') });
     gsap.from(b.querySelector('.solb-txt'), { xPercent: flip ? -8 : 8, ease: 'none', scrollTrigger: S(b, 'top bottom', 'top 35%') });
   });
 
@@ -272,13 +273,6 @@
     } });
   });
   $$('.circ').forEach(function (c) { gsap.from(c, { scale: 0.4, rotate: -90, opacity: 0, ease: 'none', scrollTrigger: S(c, 'top 98%', 'top 70%') }); });
-  // solution photos stay beside their product list while it scrolls (desktop)
-  if (wide) $$('.solb').forEach(function (b) {
-    var fig = b.querySelector('.fig'), txt = b.querySelector('.solb-txt');
-    ScrollTrigger.create({ trigger: b, start: 'top 130px', end: function () { return '+=' + Math.max(0, txt.offsetHeight - fig.offsetHeight); },
-      pin: fig, pinSpacing: false, invalidateOnRefresh: true });
-  });
-
   window.addEventListener('load', function () { ScrollTrigger.refresh(); });
   // photos further down load later and change the page height: re-measure the pinned chapters when they do
   var rt = 0;
