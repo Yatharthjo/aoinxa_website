@@ -5,7 +5,7 @@ Static website for **Aoinexa Technologies Private Limited**, Rohtak, Haryana.
 ## Structure
 The whole site is one page, `index.html`, in four chapters: **Home**, **Solutions**, **About us** and **Contact**. The header links (and the Solutions drop-down, which lists all seven solution areas) jump straight to a chapter or a solution; otherwise just scroll down. `solutions.html`, `about.html` and `contact.html` only forward old links to the matching chapter.
 
-Shared styles are in `assets/css/site.css`, behaviour (menu, scroll effects, contact form) in `assets/js/site.js`, and the line-drawing scenes in `assets/js/scenes.js`. `assets/logos/` holds technology-partner logos, `assets/partners/` holds growth-partner logos, and `assets/photos/` holds photos.
+Shared styles are in `assets/css/site.css`, behaviour (menu, scroll effects, contact form) in `assets/js/site.js`, and the line-drawing scenes in `assets/js/scenes.js`. `assets/logos/` holds technology-partner logos, `assets/partners/` holds growth-partner logos, and `assets/img/` holds the product and section images.
 
 ## Content
 The seven solution areas, their taglines, product lists and product descriptions follow the product catalogue published by Netsure IT Solution Pvt Ltd (nsitglobal.com). No figures are invented: the only numbers shown are Aoinexa's year of incorporation (2019), the seven solution areas, the 54 products and services in the catalogue, and one point of contact.
@@ -16,7 +16,7 @@ Each chapter opens with a full-screen engineering drawing that is redrawn live o
 - **Solutions** — a 24U rack fills up one solution area at a time, with a caption for each.
 - **About us** — a floor plan rises into an office, and the network is cabled in.
 
-The rest of the page follows the scroll too: an orange band of solution names, solution photos floating past a giant SOLUTIONS word, slanted text that straightens out, a giant WHY AOINEXA that shrinks into place, a closing line that rises word by word, word-by-word statements, line-by-line headings, logo rows and count-up numbers. Everything plays forward as you scroll down and rewinds as you scroll up. It uses [GSAP](https://gsap.com) 3.13 (ScrollTrigger, ScrollSmoother, SplitText); the library files are in `assets/js/vendor/` under GSAP's free standard license.
+The rest of the page follows the scroll too: an orange band of solution names, solution images floating past a giant SOLUTIONS word, slanted text that straightens out, a giant WHY AOINEXA that shrinks into place, a closing line that rises word by word, word-by-word statements, line-by-line headings, logo rows and count-up numbers. Everything plays forward as you scroll down and rewinds as you scroll up. It uses [GSAP](https://gsap.com) 3.13 (ScrollTrigger, ScrollSmoother, SplitText); the library files are in `assets/js/vendor/` under GSAP's free standard license.
 
 ## Run locally
 Open `index.html` in a browser, or serve the folder:
@@ -35,4 +35,4 @@ Plain HTML/CSS, so no build step is needed. It works on GitHub Pages (Settings �
 - Add brochures if wanted.
 
 ## Image credits
-Photos are from [Unsplash](https://unsplash.com) and used under the Unsplash License. Partner logos are trademarks of their respective owners.
+The product and section images in `assets/img/` are original illustrations made for Aoinexa (no stock photos). Partner logos are trademarks of their respective owners.
