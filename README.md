@@ -5,7 +5,7 @@ Static website for **Aoinexa Technologies Private Limited**, Rohtak, Haryana.
 ## Structure
 The whole site is one page, `index.html`, in four chapters: **Home**, **Solutions**, **About us** and **Contact**. The header links (and the Solutions drop-down, which lists all seven solution areas) jump straight to a chapter or a solution; otherwise just scroll down. `solutions.html`, `about.html` and `contact.html` only forward old links to the matching chapter.
 
-Shared styles are in `assets/css/site.css`, behaviour (menu, scroll effects, contact form) in `assets/js/site.js`, and the line-drawing scenes in `assets/js/scenes.js`. `assets/logos/` holds technology-partner logos, `assets/partners/` holds growth-partner logos, and `assets/img/` holds the product and section images.
+Shared styles are in `assets/css/site.css`, behaviour (menu, scroll effects, contact form) in `assets/js/site.js`, and the line-drawing scenes in `assets/js/scenes.js`. `assets/logos/` holds technology-partner logos, `assets/partners/` holds growth-partner logos, and `assets/img/` holds the product and section photos.
 
 ## Content
 The seven solution areas, their taglines, product lists and product descriptions follow the product catalogue published by Netsure IT Solution Pvt Ltd (nsitglobal.com). No figures are invented: the only numbers shown are Aoinexa's year of incorporation (2019), the seven solution areas, the 54 products and services in the catalogue, and one point of contact.
@@ -35,4 +35,4 @@ Plain HTML/CSS, so no build step is needed. It works on GitHub Pages (Settings â
 - Add brochures if wanted.
 
 ## Image credits
-The product and section images in `assets/img/` are original illustrations made for Aoinexa (no stock photos). Partner logos are trademarks of their respective owners.
+The photos in `assets/img/` are from [Wikimedia Commons](https://commons.wikimedia.org), cropped to fit. Each is credited by author and licence (CC BY, CC BY-SA, CC0 or public domain) under "Photo credits" in the site footer; keep those credits if the photos stay. Partner logos are trademarks of their respective owners.
