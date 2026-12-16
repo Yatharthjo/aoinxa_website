@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://aoinexa.net/sitemap.xml
+Sitemap: https://aoinexa.in/sitemap.xml
