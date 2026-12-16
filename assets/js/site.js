@@ -168,20 +168,25 @@
             scrollTrigger: S(el, 'top 88%', 'bottom 55%') });
       } });
     });
+    // line masks clip at the line box; with tight line-height that cuts off descenders (g, p, y)
+    // give each mask room below the text, and take the same space back so line spacing is unchanged
+    function roomy(self) { (self.masks || []).forEach(function (m) { m.style.paddingBottom = '0.22em'; m.style.marginBottom = '-0.22em'; }); }
     $$('.h2x, .big').forEach(function (el) {
       if (el.closest('.hero2') || el.closest('#home .seqs')) return;
       var inPh = !!el.closest('.phero'), inSeq = el.closest('.seqs');
       SplitText.create(el, { type: 'lines', mask: 'lines', autoSplit: true, onSplit: function (self) {
-        if (inSeq) return gsap.from(self.lines, { yPercent: 110, duration: 1.1, stagger: 0.12, ease: 'power4.out',
+        roomy(self);
+        if (inSeq) return gsap.from(self.lines, { yPercent: 125, duration: 1.1, stagger: 0.12, ease: 'power4.out',
           scrollTrigger: { trigger: inSeq, start: 'top 75%', toggleActions: 'play none none reverse' } });
         return inPh
-          ? gsap.from(self.lines, { yPercent: 110, duration: 1.1, stagger: 0.12, ease: 'power4.out', delay: 0.1 })
-          : gsap.from(self.lines, { yPercent: 110, stagger: 0.15, ease: 'none', scrollTrigger: S(el, 'top 95%', 'top 62%') });
+          ? gsap.from(self.lines, { yPercent: 125, duration: 1.1, stagger: 0.12, ease: 'power4.out', delay: 0.1 })
+          : gsap.from(self.lines, { yPercent: 125, stagger: 0.15, ease: 'none', scrollTrigger: S(el, 'top 95%', 'top 62%') });
       } });
     });
     var big = document.querySelector('#home .seqs .big');
     if (big) SplitText.create(big, { type: 'lines', mask: 'lines', autoSplit: true, onSplit: function (self) {
-      return gsap.from(self.lines, { yPercent: 110, duration: 1.1, stagger: 0.12, ease: 'power4.out', delay: 0.15 });
+      roomy(self);
+      return gsap.from(self.lines, { yPercent: 125, duration: 1.1, stagger: 0.12, ease: 'power4.out', delay: 0.15 });
     } });
     ScrollTrigger.refresh();
   });
