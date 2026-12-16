@@ -36,3 +36,9 @@ Plain HTML/CSS, so no build step is needed. It works on GitHub Pages (Settings â
 
 ## Image credits
 The photos in `assets/img/` are from [Wikimedia Commons](https://commons.wikimedia.org), cropped to fit. Each is credited by author and licence (CC BY, CC BY-SA, CC0 or public domain) under "Photo credits" in the site footer; keep those credits if the photos stay. Partner logos are trademarks of their respective owners.
+
+## Contact form
+
+On cPanel (or any host that runs PHP) the form posts to `send-enquiry.php`, which emails each enquiry to satish@nsitglobal.com with the visitor as Reply-To. The recipient is set at the top of that file. It has a hidden spam-trap field, ignores submissions made in under 3 seconds, and allows 5 enquiries per hour from one IP. Where PHP isn't available (e.g. Vercel) the form falls back to opening the visitor's email app with the enquiry filled in.
+
+For reliable delivery, the sending domain (aoinexa.info) needs an SPF record that allows the hosting server, e.g. `v=spf1 +a +mx +ip4:103.25.130.150 ~all`.

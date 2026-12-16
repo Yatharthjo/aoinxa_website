@@ -14,23 +14,49 @@
   function headerState(y) { hdr.classList.toggle('scrolled', y > 10); }
   window.addEventListener('scroll', function () { headerState(scrollY); }, { passive: true });
 
-  // ---- contact form -> email draft ----
+  // ---- contact form: send through send-enquiry.php (cPanel); without PHP, open an email draft ----
   var f = document.getElementById('ao-enquiry');
   if (f) {
+    var TO = 'satish@nsitglobal.com';
+    var started = f.querySelector('[name="started"]'); if (started) started.value = Date.now();
+    var btn = f.querySelector('button[type="submit"]'), note = document.getElementById('ao-note');
+    var showSent = function (tag, msg) {
+      document.getElementById('ao-sent-tag').textContent = tag;
+      document.getElementById('ao-sent-msg').textContent = msg;
+      document.getElementById('ao-form').hidden = true;
+      document.getElementById('ao-sent').hidden = false;
+      if (window.ScrollTrigger) ScrollTrigger.refresh();
+    };
+    var draft = function (get) {
+      var body = 'Name: ' + get('name') + '\nCompany: ' + get('company') + '\nEmail: ' + get('email') +
+                 '\nPhone: ' + get('phone') + '\nSolution area: ' + get('solution') + '\n\n' + get('requirement');
+      location.href = 'mailto:' + TO + '?subject=' + encodeURIComponent('Enquiry: ' + get('solution') + ' — ' + get('name')) +
+                      '&body=' + encodeURIComponent(body);
+      showSent('Enquiry ready', 'Your email app should have opened with your enquiry. Press send there and our team will get back to you.');
+    };
     f.addEventListener('submit', function (e) {
       e.preventDefault();
       if (!f.reportValidity()) return;
       var d = new FormData(f), get = function (k) { return (d.get(k) || '').toString().trim(); };
-      var body = 'Name: ' + get('name') + '\nCompany: ' + get('company') + '\nEmail: ' + get('email') +
-                 '\nPhone: ' + get('phone') + '\nSolution area: ' + get('solution') + '\n\n' + get('requirement');
-      location.href = 'mailto:aoinexa@gmail.com?subject=' + encodeURIComponent('Enquiry: ' + get('solution') + ' — ' + get('name')) +
-                      '&body=' + encodeURIComponent(body);
-      document.getElementById('ao-form').hidden = true;
-      document.getElementById('ao-sent').hidden = false;
-      if (window.ScrollTrigger) ScrollTrigger.refresh();
+      var label = btn.innerHTML; btn.disabled = true; btn.textContent = 'Sending…';
+      var done = function () { btn.disabled = false; btn.innerHTML = label; };
+      fetch(f.getAttribute('action'), { method: 'POST', body: d, headers: { 'Accept': 'application/json' } })
+        .then(function (r) {
+          var ct = r.headers.get('content-type') || '';
+          if (ct.indexOf('application/json') < 0) throw new Error('no-php');   // e.g. static hosting: PHP not run
+          return r.json().then(function (j) { return { status: r.status, j: j }; });
+        })
+        .then(function (res) {
+          done();
+          if (res.j && res.j.ok) { f.reset(); if (started) started.value = Date.now(); showSent('Enquiry sent', 'Thank you — your enquiry has been sent. Our team will get back to you soon.'); }
+          else { note.textContent = (res.j && res.j.message) || 'Sorry, something went wrong. Please try again.'; note.classList.add('err'); }
+        })
+        .catch(function () { done(); draft(get); });
     });
     document.getElementById('ao-reset').addEventListener('click', function () {
-      f.reset(); document.getElementById('ao-sent').hidden = true; document.getElementById('ao-form').hidden = false;
+      f.reset(); if (started) started.value = Date.now();
+      note.textContent = 'We usually reply within one working day.'; note.classList.remove('err');
+      document.getElementById('ao-sent').hidden = true; document.getElementById('ao-form').hidden = false;
       if (window.ScrollTrigger) ScrollTrigger.refresh();
     });
   }
